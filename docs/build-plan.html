@@ -1,0 +1,784 @@
+<title>DARPAN Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#F5F6F8; --surface:#FFFFFF; --surface-2:#EDEFF3; --surface-3:#E4E8EE;
+  --ink:#1A1D24; --ink-2:#454B57; --muted:#6E7683; --rule:#DFE3E9; --rule-2:#CBD2DB;
+  --accent:#D1345B; --accent-ink:#A82143; --accent-soft:#FBE8ED;
+  --correct:#0F766A; --correct-soft:#E1F0EE;
+  --shadow:0 1px 2px rgba(20,23,30,.05), 0 10px 30px -16px rgba(20,23,30,.22);
+  --measure:68ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14161B; --surface:#1B1E25; --surface-2:#22262E; --surface-3:#2A2F38;
+    --ink:#E9EBEF; --ink-2:#B7BDC8; --muted:#878F9D; --rule:#2A2F38; --rule-2:#39404B;
+    --accent:#FF7093; --accent-ink:#FF95AF; --accent-soft:#33202A;
+    --correct:#41C4B2; --correct-soft:#152F2C;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14161B; --surface:#1B1E25; --surface-2:#22262E; --surface-3:#2A2F38;
+  --ink:#E9EBEF; --ink-2:#B7BDC8; --muted:#878F9D; --rule:#2A2F38; --rule-2:#39404B;
+  --accent:#FF7093; --accent-ink:#FF95AF; --accent-soft:#33202A;
+  --correct:#41C4B2; --correct-soft:#152F2C;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px; line-height:1.62; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1240px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:1fr; gap:0}
+@media(min-width:1180px){
+  .wrap{grid-template-columns:210px minmax(0,1fr); gap:56px; padding:0 40px}
+}
+main{max-width:var(--measure); min-width:0}
+@media(min-width:1180px){ main{max-width:none; width:100%} }
+main > *{max-width:var(--measure)}
+main > .bleed{max-width:none}
+
+h1,h2,h3,h4,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(2.3rem,5vw,3.3rem); font-weight:700; letter-spacing:-.03em; line-height:1.02; margin:0; text-wrap:balance}
+h2{font-size:clamp(1.5rem,3vw,1.95rem); font-weight:700; letter-spacing:-.022em; line-height:1.14; margin:0 0 .2em; text-wrap:balance}
+h3{font-size:1.12rem; font-weight:600; letter-spacing:-.012em; margin:2.4em 0 .5em; text-wrap:balance}
+h4{font-size:.82rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:2em 0 .7em}
+p{margin:0 0 1.05em}
+a{color:var(--accent-ink); text-decoration-thickness:1px; text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+strong{font-weight:600}
+code,kbd{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; font-size:.845em}
+p code,li code,td code{background:var(--surface-2); border:1px solid var(--rule); padding:.08em .34em; border-radius:4px; white-space:nowrap}
+
+/* ---- masthead ---- */
+header.mast{border-bottom:1px solid var(--rule); margin-bottom:44px; padding:64px 0 34px}
+.brandline{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:20px}
+.mark{
+  font-family:Archivo,sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.16em;
+  color:var(--accent); border:1.5px solid var(--accent); padding:5px 9px; border-radius:4px;
+}
+.brandsub{font-family:Archivo,sans-serif; font-size:.78rem; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
+.lede{font-size:1.24rem; line-height:1.5; color:var(--ink-2); margin:22px 0 0; max-width:60ch}
+.expand{font-family:"JetBrains Mono",monospace; font-size:.78rem; color:var(--muted); margin-top:14px; letter-spacing:-.01em}
+.expand b{color:var(--accent); font-weight:700}
+
+.meta{display:flex; flex-wrap:wrap; gap:0; margin-top:34px; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:var(--surface)}
+.meta div{padding:12px 18px; border-right:1px solid var(--rule); flex:1 1 auto; min-width:132px}
+.meta div:last-child{border-right:none}
+.meta dt{font-family:Archivo,sans-serif; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px}
+.meta dd{margin:0; font-family:Archivo,sans-serif; font-size:.92rem; font-weight:600; letter-spacing:-.01em}
+
+/* ---- nav rail ---- */
+nav.rail{display:none}
+@media(min-width:1180px){
+  nav.rail{display:block; position:sticky; top:0; align-self:start; padding-top:96px; padding-bottom:60px; max-height:100vh; overflow-y:auto}
+  nav.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
+  nav.rail a{
+    display:flex; gap:9px; font-family:Archivo,sans-serif; font-size:.775rem; line-height:1.35;
+    color:var(--muted); text-decoration:none; padding:5px 0; letter-spacing:-.005em;
+  }
+  nav.rail a:hover{color:var(--accent-ink)}
+  nav.rail .n{font-family:"JetBrains Mono",monospace; font-size:.7rem; color:var(--rule-2); flex:none; padding-top:1px}
+}
+
+/* ---- sections ---- */
+section{padding:52px 0; border-top:1px solid var(--rule)}
+section:first-of-type{border-top:none; padding-top:8px}
+.eyebrow{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.eyebrow .num{
+  font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:700; color:var(--accent);
+  background:var(--accent-soft); padding:3px 7px; border-radius:4px; letter-spacing:.02em;
+}
+.eyebrow .lbl{font-family:Archivo,sans-serif; font-size:.72rem; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.sub{color:var(--muted); font-size:1.02rem; margin:-.3em 0 1.6em; max-width:58ch}
+
+/* ---- stat strip ---- */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:8px; overflow:hidden; margin:28px 0}
+.stat{background:var(--surface); padding:18px 20px}
+.stat b{display:block; font-family:Archivo,sans-serif; font-size:1.9rem; font-weight:700; letter-spacing:-.035em; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums}
+.stat span{display:block; font-size:.9rem; color:var(--ink-2); margin-top:7px; line-height:1.4}
+.stat cite{display:block; font-family:Archivo,sans-serif; font-style:normal; font-size:.66rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-top:9px}
+
+/* ---- divergence diagram ---- */
+.diverge{background:var(--surface); border:1px solid var(--rule); border-radius:10px; overflow:hidden; margin:30px 0; box-shadow:var(--shadow)}
+.diverge-head{display:grid; grid-template-columns:1fr 1fr; font-family:Archivo,sans-serif; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; border-bottom:1px solid var(--rule)}
+.diverge-head div{padding:11px 18px}
+.diverge-head .c{color:var(--correct); background:var(--correct-soft)}
+.diverge-head .m{color:var(--accent-ink); background:var(--accent-soft); border-left:1px solid var(--rule)}
+.diverge-prob{padding:15px 18px; font-family:"JetBrains Mono",monospace; font-size:.86rem; border-bottom:1px solid var(--rule); background:var(--surface-2); color:var(--ink-2)}
+.diverge-body{display:grid; grid-template-columns:1fr 1fr; font-family:"JetBrains Mono",monospace; font-size:.9rem}
+.col{display:flex; flex-direction:column}
+.col.m{border-left:1px solid var(--rule)}
+.step{padding:10px 18px; border-bottom:1px solid var(--rule); display:flex; gap:12px; align-items:baseline}
+.step:last-child{border-bottom:none}
+.step .i{color:var(--rule-2); font-size:.72rem; flex:none; width:14px}
+.step.split{background:var(--accent-soft)}
+.col.c .step.split{background:var(--correct-soft)}
+.step.final{font-weight:700}
+.col.m .step.final{color:var(--accent-ink)}
+.col.c .step.final{color:var(--correct)}
+.diverge-foot{padding:13px 18px; border-top:1px solid var(--rule); background:var(--surface-2); font-size:.9rem; color:var(--ink-2)}
+.diverge-foot b{font-family:"JetBrains Mono",monospace; font-size:.85em; color:var(--accent-ink); font-weight:500}
+@media(max-width:620px){
+  .diverge-head,.diverge-body{grid-template-columns:1fr}
+  .col.m,.diverge-head .m{border-left:none; border-top:1px solid var(--rule)}
+}
+
+/* ---- pipeline ---- */
+.pipe{display:flex; flex-direction:column; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:9px; overflow:hidden; margin:26px 0}
+.node{background:var(--surface); padding:16px 20px; display:grid; grid-template-columns:34px 1fr auto; gap:16px; align-items:start}
+.node .id{font-family:"JetBrains Mono",monospace; font-size:.95rem; font-weight:700; color:var(--accent); padding-top:1px}
+.node h5{font-family:Archivo,sans-serif; font-size:.98rem; font-weight:600; margin:0 0 3px; letter-spacing:-.01em}
+.node p{margin:0; font-size:.93rem; color:var(--ink-2); line-height:1.5}
+.tag{font-family:Archivo,sans-serif; font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600; padding:4px 8px; border-radius:4px; white-space:nowrap}
+.tag.local{background:var(--correct-soft); color:var(--correct)}
+.tag.api{background:var(--accent-soft); color:var(--accent-ink)}
+.tag.sym{background:var(--surface-3); color:var(--ink-2)}
+@media(max-width:560px){ .node{grid-template-columns:28px 1fr} .node .tag{grid-column:2; justify-self:start; margin-top:6px} }
+
+/* ---- tables ---- */
+.twrap{overflow-x:auto; margin:24px 0; border:1px solid var(--rule); border-radius:8px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
+th{
+  font-family:Archivo,sans-serif; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase;
+  text-align:left; color:var(--muted); font-weight:600; padding:12px 16px; border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+td{padding:11px 16px; border-bottom:1px solid var(--rule); vertical-align:top; color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink); font-weight:600; font-family:Archivo,sans-serif; font-size:.88rem}
+td.num{font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---- code ---- */
+pre{
+  background:var(--surface); border:1px solid var(--rule); border-radius:8px;
+  padding:16px 18px; overflow-x:auto; margin:22px 0; line-height:1.6;
+  font-family:"JetBrains Mono",monospace; font-size:.83rem; color:var(--ink-2);
+}
+pre b{color:var(--ink); font-weight:500}
+pre .cm{color:var(--muted)}
+pre .ac{color:var(--accent-ink)}
+
+/* ---- week timeline ---- */
+.weeks{display:grid; gap:18px; margin:28px 0}
+@media(min-width:900px){ .weeks{grid-template-columns:repeat(2,1fr)} }
+.week{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:22px 24px; box-shadow:var(--shadow)}
+.week-h{display:flex; align-items:baseline; gap:12px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--rule)}
+.week-n{
+  font-family:"JetBrains Mono",monospace; font-size:.7rem; font-weight:700; letter-spacing:.05em;
+  color:var(--paper); background:var(--accent); padding:4px 8px; border-radius:4px;
+}
+.week-t{font-family:Archivo,sans-serif; font-weight:600; font-size:1.02rem; letter-spacing:-.012em}
+.week-goal{font-size:.9rem; color:var(--muted); margin:0 0 14px; line-height:1.45}
+.week ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.week li{font-size:.91rem; line-height:1.45; color:var(--ink-2); padding-left:20px; position:relative}
+.week li::before{
+  content:""; position:absolute; left:0; top:.52em; width:9px; height:9px;
+  border:1.5px solid var(--rule-2); border-radius:2px;
+}
+.gate{margin-top:16px; padding:11px 13px; background:var(--surface-2); border-left:2.5px solid var(--accent); border-radius:0 5px 5px 0; font-size:.86rem; color:var(--ink-2)}
+.gate b{font-family:Archivo,sans-serif; font-size:.66rem; letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:3px}
+
+/* ---- swatches ---- */
+.swatches{display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:10px; margin:22px 0}
+.sw{border:1px solid var(--rule); border-radius:7px; overflow:hidden; background:var(--surface)}
+.sw .chip{height:52px}
+.sw .info{padding:8px 10px}
+.sw .nm{font-family:Archivo,sans-serif; font-size:.72rem; font-weight:600; letter-spacing:-.005em}
+.sw .hx{font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--muted); margin-top:1px}
+
+/* ---- shot list ---- */
+.shots{display:flex; flex-direction:column; gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:9px; overflow:hidden; margin:26px 0}
+.shot{background:var(--surface); padding:15px 20px; display:grid; grid-template-columns:64px 1fr; gap:18px}
+.shot .t{font-family:"JetBrains Mono",monospace; font-size:.8rem; font-weight:500; color:var(--accent); font-variant-numeric:tabular-nums; padding-top:2px}
+.shot h5{font-family:Archivo,sans-serif; font-size:.92rem; font-weight:600; margin:0 0 4px}
+.shot p{margin:0; font-size:.9rem; color:var(--ink-2); line-height:1.5}
+.shot .vo{margin-top:7px; font-style:italic; color:var(--muted); font-size:.89rem; border-left:2px solid var(--rule-2); padding-left:11px}
+
+/* ---- risk ---- */
+.risk{border:1px solid var(--rule); border-radius:9px; overflow:hidden; margin:26px 0; background:var(--surface)}
+.risk-row{display:grid; grid-template-columns:1fr; border-bottom:1px solid var(--rule)}
+@media(min-width:760px){ .risk-row{grid-template-columns:1fr 1.25fr} }
+.risk-row:last-child{border-bottom:none}
+.risk-row .r{padding:15px 20px; font-family:Archivo,sans-serif; font-size:.92rem; font-weight:600; letter-spacing:-.01em}
+.risk-row .m{padding:15px 20px; font-size:.91rem; color:var(--ink-2); line-height:1.5; border-top:1px solid var(--rule)}
+@media(min-width:760px){ .risk-row .m{border-top:none; border-left:1px solid var(--rule)} }
+.sev{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:8px; vertical-align:middle}
+.sev.hi{background:var(--accent)} .sev.md{background:#C8912E} .sev.lo{background:var(--correct)}
+
+/* ---- checklist ---- */
+.check{list-style:none; margin:22px 0; padding:0; display:grid; gap:9px}
+@media(min-width:720px){ .check{grid-template-columns:1fr 1fr; gap:9px 26px} }
+.check li{position:relative; padding-left:24px; font-size:.93rem; color:var(--ink-2); line-height:1.45}
+.check li::before{content:""; position:absolute; left:0; top:.42em; width:11px; height:11px; border:1.5px solid var(--rule-2); border-radius:3px}
+
+ul.plain{padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px; margin:18px 0}
+ul.plain li{padding-left:20px; position:relative; line-height:1.55}
+ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--rule-2)}
+ol.steps{padding-left:0; list-style:none; counter-reset:s; display:flex; flex-direction:column; gap:11px; margin:18px 0}
+ol.steps li{counter-increment:s; padding-left:30px; position:relative; line-height:1.55}
+ol.steps li::before{
+  content:counter(s); position:absolute; left:0; top:.13em; font-family:"JetBrains Mono",monospace;
+  font-size:.72rem; font-weight:700; color:var(--accent); background:var(--accent-soft);
+  width:19px; height:19px; border-radius:4px; display:grid; place-items:center;
+}
+
+footer{border-top:1px solid var(--rule); margin-top:24px; padding:34px 0 70px; color:var(--muted); font-size:.87rem}
+footer p{margin:0 0 .5em}
+.srcs{font-size:.82rem; line-height:1.9}
+
+@media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+</style>
+
+<div class="wrap">
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#why"><span class="n">01</span>The wedge</a></li>
+    <li><a href="#concept"><span class="n">02</span>How it works</a></li>
+    <li><a href="#arch"><span class="n">03</span>Architecture</a></li>
+    <li><a href="#stack"><span class="n">04</span>Stack</a></li>
+    <li><a href="#repo"><span class="n">05</span>Repository</a></li>
+    <li><a href="#ml"><span class="n">06</span>ML pipeline</a></li>
+    <li><a href="#ui"><span class="n">07</span>Interface</a></li>
+    <li><a href="#build"><span class="n">08</span>Four weeks</a></li>
+    <li><a href="#eval"><span class="n">09</span>Evaluation</a></li>
+    <li><a href="#video"><span class="n">10</span>The video</a></li>
+    <li><a href="#risk"><span class="n">11</span>Risks</a></li>
+    <li><a href="#ship"><span class="n">12</span>Submission</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="mast">
+  <div class="brandline">
+    <span class="mark">DARPAN</span>
+    <span class="brandsub">दर्पण &middot; mirror</span>
+  </div>
+  <h1>An AI classmate that makes your mistakes.</h1>
+  <p class="lede">Every AI tutor answers the question <em>“how do I explain this better?”</em> The evidence says that is the wrong question. DARPAN never explains anything. It gets the problem wrong — in exactly the way you got it wrong — and asks you to fix it.</p>
+  <p class="expand"><b>D</b>iagnostic <b>A</b>gent for <b>R</b>epairing <b>P</b>ersistent <b>A</b>lgorithmic <b>N</b>otions</p>
+
+  <dl class="meta">
+    <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+    <div><dt>Domain</dt><dd>K–12 mathematics</dd></div>
+    <div><dt>Core dataset</dt><dd>MalruleLib · 101 bugs</dd></div>
+    <div><dt>LLM</dt><dd>Gemini Flash / Flash-Lite</dd></div>
+    <div><dt>Offline-capable</dt><dd>Diagnosis + engine</dd></div>
+  </dl>
+</header>
+
+<!-- ===================== 01 ===================== -->
+<section id="why">
+  <div class="eyebrow"><span class="num">01</span><span class="lbl">The wedge</span></div>
+  <h2>The moment a student is wrong is the moment the tutor goes unused</h2>
+  <p class="sub">This is not a UX defect. It is the failure mode of the entire category, and it has now been measured at scale.</p>
+
+  <p>A two-year randomised trial across 18 Tennessee schools gave middle-schoolers Khan Academy's Khanmigo. Access was almost universal and the tool was well-liked. Engagement was not.</p>
+
+  <div class="stats">
+    <div class="stat"><b>96%</b><span>of students tried the AI tutor at least once</span><cite>Khanmigo RCT, 2026</cite></div>
+    <div class="stat"><b>⅓</b><span>of practice days was the median student's actual usage</span><cite>Khanmigo RCT, 2026</cite></div>
+    <div class="stat"><b>17%</b><span>of sessions <em>containing a mistake</em> involved asking the AI anything</span><cite>Khanmigo RCT, 2026</cite></div>
+  </div>
+
+  <p>Read the third number again. In more than four out of five instances where a student got something wrong — the single highest-value teachable moment in the entire system — they did not ask. They moved on. The researchers' conclusion was blunt: year-two gains were real, but “the benefits of Khan didn't seem to come from AI,” and adolescents “seek the path of least resistance.”</p>
+
+  <p>Two things follow, and together they define the opening:</p>
+
+  <ul class="plain">
+    <li><strong>A tool that waits to be asked will never reach the student who most needs it.</strong> A wrong answer produces no request for help, because a student who is wrong does not know they are wrong.</li>
+    <li><strong>The richest signal in education is being discarded.</strong> The <em>specific shape</em> of an error — which incorrect procedure the student actually executed — is thrown away and recorded as a red X.</li>
+  </ul>
+
+  <p>Supporting work from 2025 sharpens this. Research on cognitive offloading shows that answers-on-demand actively suppress retrieval practice and error analysis; current AI integrations “privilege efficiency over learners' epistemic agency.” Meanwhile the inverse approach has hard evidence behind it — in an ACL BEA 2025 study, students who diagnosed a deliberately-erring LLM gained 0.72 points on a 1–6 scale, projecting a midterm failure rate drop from <strong>28% to 8%</strong>.</p>
+</section>
+
+<!-- ===================== 02 ===================== -->
+<section id="concept">
+  <div class="eyebrow"><span class="num">02</span><span class="lbl">How it works</span></div>
+  <h2>Don't build a tutor. Build a classmate who is wrong the same way you are.</h2>
+
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Conventional AI tutor</th><th>DARPAN</th></tr></thead>
+      <tbody>
+        <tr><td>Initiative</td><td>Student asks, AI answers</td><td>AI asks, student answers</td></tr>
+        <tr><td>Success state</td><td>Student <em>receives</em> an explanation</td><td>Student <em>produces</em> an explanation</td></tr>
+        <tr><td>Cheating surface</td><td>Can be farmed for answers</td><td>Structurally cannot give answers — it has none</td></tr>
+        <tr><td>Engagement</td><td>Requires student motivation</td><td>It's a task: your classmate is stuck</td></tr>
+        <tr><td>Wrong answer</td><td>“Try again”</td><td>The fuel for the entire loop</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The loop, concretely</h3>
+  <p>Riya, class 8, is given <code>1/2 + 1/3</code>. She writes <code>2/5</code>.</p>
+
+  <ol class="steps">
+    <li><strong>Diagnose, don't grade.</strong> We do not record “incorrect.” We identify the <em>procedure she executed</em>: malrule <code>fractions.add_numerators_denominators</code>. This is whole-number bias — documented in Ni &amp; Zhou (2005) and Behr et al. (1984). It is not carelessness. It is a consistent, rule-following algorithm that happens to be wrong, and she will reproduce it on every fraction problem she ever meets until someone kills it.</li>
+    <li><strong>She gets a job, not feedback.</strong> “Arjun's stuck on his homework. Can you help him?” Arjun works <code>3/4 + 2/5</code> on screen, step by step, and writes <code>5/9</code>.</li>
+    <li><strong>She has to catch it.</strong> Not “right or wrong” — she must point at <em>which step</em> broke and <em>why</em>. When her explanation is vague, Arjun pushes back, because he genuinely believes his method: <em>“But 3 + 2 is 5, and 4 + 5 is 9. That's how adding works. Show me where that's wrong?”</em></li>
+    <li><strong>Verify the repair.</strong> Once Arjun is fixed, Riya gets a <em>transfer</em> problem — different surface, same underlying malrule. If the bug survives, the repair was superficial and the tracer knows it.</li>
+  </ol>
+
+  <div class="diverge bleed">
+    <div class="diverge-head"><div class="c">Correct algorithm</div><div class="m">Malrule · absolute_value_distributes</div></div>
+    <div class="diverge-prob">Evaluate |x + 6| when x = −8</div>
+    <div class="diverge-body">
+      <div class="col c">
+        <div class="step"><span class="i">1</span><span>|x + 6|</span></div>
+        <div class="step split"><span class="i">2</span><span>|−8 + 6|</span></div>
+        <div class="step"><span class="i">3</span><span>|−2|</span></div>
+        <div class="step final"><span class="i">4</span><span>2</span></div>
+      </div>
+      <div class="col m">
+        <div class="step"><span class="i">1</span><span>|x + 6|</span></div>
+        <div class="step split"><span class="i">2</span><span>|x| + 6</span></div>
+        <div class="step"><span class="i">3</span><span>8 + 6</span></div>
+        <div class="step final"><span class="i">4</span><span>14</span></div>
+      </div>
+    </div>
+    <div class="diverge-foot">Divergence at step 2. The student is not guessing — they are applying <b>|a + b| = |a| + b</b> consistently. That rule is the diagnosis, and it is what Arjun will defend.</div>
+  </div>
+
+  <h3>Why nobody has built this properly</h3>
+  <p>There is a published trap here, and it is our opening. <em>“Simulating Students or Sycophantic Problem Solving?”</em> demonstrates that when you prompt an LLM to hold a misconception, it <strong>drifts</strong> — it agrees it is confused, then quietly solves the problem correctly two lines later. LLMs cannot maintain a false belief under pressure.</p>
+
+  <p>Every teachable-agent product in the market is built on that sand. Betty's Brain is rule-based concept maps with no dialogue. ALTER-Math resorts to deliberately “weak” LLMs, which is a hope rather than a mechanism.</p>
+
+  <p><strong>We do not prompt the misconception. We execute it.</strong> Arjun's arithmetic comes from a deterministic symbolic engine. The language model never decides what he believes — it only puts the engine's output into a thirteen-year-old's voice. Arjun is provably faithful to his bug in turn 1 and in turn 20, under any amount of student pressure. That property is measurable, and measuring it is part of the deliverable.</p>
+</section>
+
+<!-- ===================== 03 ===================== -->
+<section id="arch">
+  <div class="eyebrow"><span class="num">03</span><span class="lbl">Architecture</span></div>
+  <h2>Five components, three of which never touch an API</h2>
+  <p class="sub">If you unplug the internet, DARPAN still diagnoses the misconception, still generates a faithful wrong-working peer, and still updates the student model. It just goes mute.</p>
+
+  <div class="pipe bleed">
+    <div class="node">
+      <span class="id">①</span>
+      <div><h5>Misconception diagnosis</h5><p>Student's work → ranked malrules. Fine-tuned bi-encoder retrieval over the 101-bug space, then a cross-encoder reranker on top-k. This is the model we train.</p></div>
+      <span class="tag local">Local · trained</span>
+    </div>
+    <div class="node">
+      <span class="id">②</span>
+      <div><h5>Malrule error engine</h5><p>MalruleLib executed as plain Python. Given a bug ID and a problem, emits a deterministic step trace. The guarantee the ML cannot provide.</p></div>
+      <span class="tag sym">Symbolic</span>
+    </div>
+    <div class="node">
+      <span class="id">③</span>
+      <div><h5>Verbalizer</h5><p>Turns the engine's trace into Arjun's voice. Receives the trace as input; forbidden from computing anything. High volume, low reasoning demand.</p></div>
+      <span class="tag api">Gemini Flash-Lite</span>
+    </div>
+    <div class="node">
+      <span class="id">④</span>
+      <div><h5>Explanation scoring</h5><p>Grades the student's <em>diagnosis</em>, not their answer. Returns a typed object that drives how stubborn Arjun stays.</p></div>
+      <span class="tag api">Gemini Flash</span>
+    </div>
+    <div class="node">
+      <span class="id">⑤</span>
+      <div><h5>Misconception tracer</h5><p>Bayesian knowledge tracing with the latent variable redefined: not skill mastery, but P(student still holds bug <em>b</em>).</p></div>
+      <span class="tag local">Local · trained</span>
+    </div>
+  </div>
+
+  <h3>The scoring argument</h3>
+  <p>Three components run with no language model at all, and the two that do are <em>constrained by</em> those components rather than driving them. Remove Gemini and the system still works, minus its voice. That is the inverse of an API wrapper, and it is the sentence that belongs in the Devpost writeup.</p>
+</section>
+
+<!-- ===================== 04 ===================== -->
+<section id="stack">
+  <div class="eyebrow"><span class="num">04</span><span class="lbl">Stack</span></div>
+  <h2>Technology choices and why</h2>
+
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Choice</th><th>Reasoning</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>Next.js 15 · TypeScript · Tailwind</td><td>Vercel deploy, fast iteration, App Router</td></tr>
+        <tr><td>Math input</td><td>MathLive</td><td>WYSIWYG mathfield with mobile virtual keyboard, exports LaTeX/MathJSON. Step-by-step entry is what makes step-level diagnosis possible at all</td></tr>
+        <tr><td>Math render</td><td>KaTeX</td><td>Fastest client-side typesetting; pairs natively with MathLive</td></tr>
+        <tr><td>Motion</td><td>Framer Motion</td><td>Arjun's steps appearing one at a time is the demo's core beat</td></tr>
+        <tr><td>Backend</td><td>FastAPI · Pydantic</td><td>Python is forced by MalruleLib and the models; Pydantic maps cleanly onto structured LLM output</td></tr>
+        <tr><td>Retrieval</td><td>Qwen3-Embedding-0.6B, fine-tuned</td><td>Instruction-aware, strong MTEB baseline, small enough for CPU inference</td></tr>
+        <tr><td>Rerank</td><td>gte-reranker-modernbert-base</td><td>ModernBERT backbone, fast cross-encoder, fine-tunes in hours</td></tr>
+        <tr><td>Training</td><td>sentence-transformers · PyTorch</td><td>MultipleNegativesRankingLoss; standard and well-documented</td></tr>
+        <tr><td>Tracing</td><td>pyBKT 1.4.2</td><td>Actively maintained; interpretable parameters beat a couple of points of DKT AUC here</td></tr>
+        <tr><td>Database</td><td>Postgres + pgvector</td><td>101 malrule embeddings and the student event log in one store</td></tr>
+        <tr><td>LLM</td><td>Gemini 2.0 Flash-Lite + Flash</td><td>Free tier: 30 RPM / 1,500 RPD on Flash-Lite. Two call sites, both provider-agnostic</td></tr>
+        <tr><td>Deploy</td><td>Vercel + Railway</td><td>0.6B embedder + reranker fit in ~2 GB; no separate inference service needed</td></tr>
+        <tr><td>Eval</td><td>pytest + Weights &amp; Biases</td><td>The eval harness is itself a submission deliverable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Gemini quota — the thing to get right</h3>
+  <p>Multiple API keys inside one Google Cloud project <strong>share the same quota</strong>; limits are enforced per project, not per key. Rotation across keys in a single project buys nothing. The pool must be <em>one key per project</em>, across projects the team genuinely owns.</p>
+
+  <p>But rotation is the fallback, not the fix. The real lever is specific to our architecture: <strong>the error engine is deterministic, so verbalizations are cacheable.</strong> The same malrule on the same problem produces a byte-identical trace, so it hits the LLM exactly once, ever.</p>
+
+<pre><span class="cm"># Cache before rotate. This does more than any key pool.</span>
+key = sha256(f"{malrule_id}|{problem_hash}|{step_idx}|{dialogue_state}")
+<b>if</b> key <b>in</b> cache: <b>return</b> cache[key]   <span class="cm"># zero API calls</span></pre>
+
+  <p>Pre-generate the verbalization cache for the demo problem set — a few hundred calls, run once, committed to the repo. The scripted demo path then makes <strong>zero live API calls</strong>: faster, un-rate-limitable, and immune to venue wifi.</p>
+
+  <p class="sub" style="margin-top:22px">One honest tradeoff to note: Gemini Pro left the free tier in April 2026, so explanation scoring runs on Flash. That is the hardest reasoning task in the system and Flash will be noisier at it. Budget roughly $10 on a paid key in week 3 for that one call site if measurement shows it matters.</p>
+</section>
+
+<!-- ===================== 05 ===================== -->
+<section id="repo">
+  <div class="eyebrow"><span class="num">05</span><span class="lbl">Repository</span></div>
+  <h2>Layout</h2>
+
+<pre>darpan/
+├─ <b>engine/</b>              <span class="cm"># ② symbolic — no ML, no network</span>
+│  ├─ malrulelib/         <span class="cm"># vendored, CC-BY, pinned commit</span>
+│  ├─ registry.py         <span class="cm"># 101 bugs → metadata, citations, prereqs</span>
+│  ├─ trace.py            <span class="cm"># Problem + malrule_id → StepTrace</span>
+│  └─ transfer.py         <span class="cm"># same bug, different surface</span>
+├─ <b>diagnosis/</b>           <span class="cm"># ① the model we train</span>
+│  ├─ datagen.py          <span class="cm"># MalruleLib → labelled training pairs</span>
+│  ├─ negatives.py        <span class="cm"># within-category hard negative mining</span>
+│  ├─ train_retriever.py
+│  ├─ train_reranker.py
+│  └─ infer.py            <span class="cm"># work → ranked malrules (CPU)</span>
+├─ <b>tracer/</b>              <span class="cm"># ⑤ pyBKT over misconception KCs</span>
+├─ <b>dialogue/</b>            <span class="cm"># ③ ④ the only two files that touch Gemini</span>
+│  ├─ verbalize.py        <span class="cm"># trace → Arjun's voice (cached)</span>
+│  ├─ score.py            <span class="cm"># explanation → typed judgement</span>
+│  ├─ keypool.py          <span class="cm"># rotation, backoff, 429 handling</span>
+│  └─ cache/              <span class="cm"># pre-generated demo verbalizations</span>
+├─ <b>api/</b>                 <span class="cm"># FastAPI</span>
+├─ <b>web/</b>                 <span class="cm"># Next.js</span>
+├─ <b>eval/</b>                <span class="cm"># the numbers we show judges</span>
+│  ├─ diagnosis_map.py    <span class="cm"># MAP@5, Recall@10, two splits</span>
+│  ├─ faithfulness.py     <span class="cm"><span class="ac">← the headline experiment</span></span>
+│  └─ reports/
+└─ docs/</pre>
+
+  <p>The directory boundaries are the architecture. Only <code>dialogue/</code> imports the Gemini SDK — that constraint is enforceable with a one-line import test in CI, and it is worth enforcing, because it is the property the whole pitch rests on.</p>
+</section>
+
+<!-- ===================== 06 ===================== -->
+<section id="ml">
+  <div class="eyebrow"><span class="num">06</span><span class="lbl">ML pipeline</span></div>
+  <h2>The model we train, and the data nobody else has</h2>
+
+  <h3>Infinite labelled data</h3>
+  <p>Most ed-tech ML dies on data scarcity. We generate ours. MalruleLib's <code>datagen.py</code> produces (problem, buggy step trace) → malrule triples on demand, with ground truth, across all 101 bugs and 22 categories. There are 5,190 pre-generated rows in the repo and no ceiling on more.</p>
+
+  <h3>Hard negatives are free, and they are the whole game</h3>
+  <p>Sibling malrules inside the same category are exactly the confusable pairs. <code>subtract_across</code>, <code>add_numerators_denominators</code> and <code>ignore_denominators</code> are three distinct bugs that can produce similar-looking wrong answers. Mining negatives <em>within category</em> is what will move MAP@k, and it is a defensible methodological choice for the writeup rather than an accident of the loss function.</p>
+
+  <h3>Two evaluation splits, and the second is the honest one</h3>
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Split</th><th>Held out</th><th>Question it answers</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Problem split</td><td>Unseen numbers, seen bugs</td><td>Does it generalise across problem instances?</td><td class="num">MAP@5 &gt; 0.85</td></tr>
+        <tr><td>Malrule split</td><td>Unseen bug types entirely</td><td>Does it generalise to bugs it has never met?</td><td class="num">Recall@10 &gt; 0.60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A technical judge will ask about the second split. Having it ready, with an honest number rather than an inflated one, is worth more than a better score on the first.</p>
+
+  <h3>Where training happens</h3>
+  <p>No local NVIDIA GPU, so fine-tuning runs on <strong>Kaggle</strong> (30 free GPU-hours per week, longer sessions and fewer disconnects than Colab). Roughly two hours for the retriever, two for the reranker. Inference runs on CPU in ~2 GB — which is precisely why the models are 0.6B-scale rather than 4B or 8B. Your laptop serves the demo.</p>
+
+  <h3>The tracer</h3>
+  <p>Standard BKT with four parameters per malrule — prior, learn (repair rate), slip, guess — but the latent state is bug persistence rather than skill mastery. Everyone traces what a student knows. We trace what a student is still getting wrong, which is the quantity the intervention actually acts on. Output is a per-student <strong>misconception decay curve</strong>: the personalisation engine, and the best single visual in the video.</p>
+</section>
+
+<!-- ===================== 07 ===================== -->
+<section id="ui">
+  <div class="eyebrow"><span class="num">07</span><span class="lbl">Interface</span></div>
+  <h2>Design system</h2>
+  <p class="sub">Twenty-five points ride on execution and UX. The interface has one job: make “this AI is wrong in my exact way” legible in about four seconds.</p>
+
+  <h3>Palette</h3>
+  <p>Cool, blue-biased neutrals against a warm rose-crimson. The accent is error-red on purpose — this is a product where being wrong is the feature, so the brand colour is the colour of a mistake. Teal is reserved strictly for semantic “correct” and is never used decoratively.</p>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#D1345B"></div><div class="info"><div class="nm">Accent</div><div class="hx">#D1345B</div></div></div>
+    <div class="sw"><div class="chip" style="background:#0F766A"></div><div class="info"><div class="nm">Correct</div><div class="hx">#0F766A</div></div></div>
+    <div class="sw"><div class="chip" style="background:#1A1D24"></div><div class="info"><div class="nm">Ink</div><div class="hx">#1A1D24</div></div></div>
+    <div class="sw"><div class="chip" style="background:#6E7683"></div><div class="info"><div class="nm">Muted</div><div class="hx">#6E7683</div></div></div>
+    <div class="sw"><div class="chip" style="background:#DFE3E9"></div><div class="info"><div class="nm">Rule</div><div class="hx">#DFE3E9</div></div></div>
+    <div class="sw"><div class="chip" style="background:#F5F6F8; box-shadow:inset 0 0 0 1px #DFE3E9"></div><div class="info"><div class="nm">Paper</div><div class="hx">#F5F6F8</div></div></div>
+  </div>
+
+  <h3>Type</h3>
+  <ul class="plain">
+    <li><strong>Archivo</strong> — interface and headings. Technical grotesque, tight tracking, condenses well in dense dashboard chrome.</li>
+    <li><strong>Source Serif 4</strong> — Arjun's dialogue and all explanatory prose. A serif voice makes the peer read as a person rather than a system message. This is the single most important type decision in the product.</li>
+    <li><strong>JetBrains Mono</strong> — every step trace, without exception. Working must align vertically or the divergence is invisible.</li>
+  </ul>
+
+  <h3>Screens</h3>
+  <ol class="steps">
+    <li><strong>Solve.</strong> MathLive step editor. Student enters working line by line, not just a final answer. Deliberately quiet — no chrome, no mascot, no encouragement copy.</li>
+    <li><strong>Diagnosis reveal.</strong> The moment the product lives or dies. The student's own trace animates into the left column; the named malrule appears with its research citation. Not “incorrect” — <em>“you applied |a+b| = |a|+b”</em>. Being named precisely is the emotional beat.</li>
+    <li><strong>The repair room.</strong> Arjun's working reveals one step at a time on a ~450 ms cadence. The student can click any step to challenge it. Dialogue in Source Serif; Arjun's arithmetic always in mono.</li>
+    <li><strong>Misconception map.</strong> The student's own bugs as decay curves over time. Repaired bugs fade to teal and stay visible — the record of what you fixed is the reward.</li>
+    <li><strong>Class map (teacher).</strong> 32 students against 101 bugs as a density grid. Clusters surface instantly: “9 of your students share this bug.” One click gives the citation and a five-minute contrasting-cases activity.</li>
+  </ol>
+
+  <h3>Motion</h3>
+  <p>One orchestrated moment, not scattered effects. The <strong>divergence pulse</strong>: as Arjun's steps reveal, the row where his trace departs from the correct path gets a single accent flash. It fires once per problem. Everything else — transitions, hovers — stays under 150 ms and unremarkable. Honour <code>prefers-reduced-motion</code> by revealing all steps at once with no flash.</p>
+
+  <div class="gate" style="max-width:var(--measure)">
+    <b>Non-negotiable</b>
+    No mascots, no confetti, no streak counters, no encouragement copy. The product's entire thesis is that students are capable of diagnosing reasoning. Gamified chrome would contradict it on screen, and a judge will feel the contradiction even if they cannot name it.
+  </div>
+</section>
+
+<!-- ===================== 08 ===================== -->
+<section id="build">
+  <div class="eyebrow"><span class="num">08</span><span class="lbl">Four weeks</span></div>
+  <h2>Build plan</h2>
+  <p class="sub">Each week ends at a gate. If a gate fails, the following week's scope gets cut rather than the schedule slipping — week 4 is protected because the video is worth as much as the code.</p>
+
+  <div class="weeks bleed">
+    <div class="week">
+      <div class="week-h"><span class="week-n">WEEK 1</span><span class="week-t">Engine and diagnosis</span></div>
+      <p class="week-goal">Prove the core claim works before building anything around it.</p>
+      <ul>
+        <li>Repo, CI, vendored MalruleLib at a pinned commit</li>
+        <li><code>engine/</code>: registry of all 101 bugs with citations; trace and transfer generation</li>
+        <li>Verify every malrule executes and produces divergent traces (unit test per bug)</li>
+        <li><code>diagnosis/datagen.py</code>: generate ~200k labelled pairs</li>
+        <li>Within-category hard negative mining</li>
+        <li>Fine-tune retriever on Kaggle; baseline MAP@5</li>
+        <li>Fine-tune cross-encoder reranker; measure lift</li>
+        <li>Both eval splits wired up and reporting</li>
+      </ul>
+      <div class="gate"><b>Gate</b> Paste a wrong worked solution into a CLI, get the correct malrule in the top 5. Nothing else matters until this holds.</div>
+    </div>
+
+    <div class="week">
+      <div class="week-h"><span class="week-n">WEEK 2</span><span class="week-t">The peer comes alive</span></div>
+      <p class="week-goal">Arjun holds a misconception across a full conversation without drifting.</p>
+      <ul>
+        <li>FastAPI skeleton; session state in Redis</li>
+        <li><code>dialogue/verbalize.py</code> — trace to voice, engine-constrained</li>
+        <li>Deterministic verbalization cache (build this before the key pool)</li>
+        <li><code>keypool.py</code> — one key per project, backoff, 429 handling</li>
+        <li><code>score.py</code> with structured output → typed judgement</li>
+        <li>Stubbornness state machine driven by <code>explanation_depth</code></li>
+        <li>Next.js shell, MathLive step editor, KaTeX rendering</li>
+        <li>End-to-end vertical slice on <em>one</em> malrule</li>
+      </ul>
+      <div class="gate"><b>Gate</b> A full 15-turn conversation where Arjun never once solves the problem correctly, and pushes back on a vague explanation.</div>
+    </div>
+
+    <div class="week">
+      <div class="week-h"><span class="week-n">WEEK 3</span><span class="week-t">Product and evidence</span></div>
+      <p class="week-goal">All five screens built; the faithfulness experiment run.</p>
+      <ul>
+        <li>Diagnosis reveal screen with divergence animation</li>
+        <li>Repair room: step-by-step reveal, click-to-challenge</li>
+        <li>pyBKT tracer wired to real session events</li>
+        <li>Misconception map with decay curves</li>
+        <li>Teacher class map — density grid and cluster detail</li>
+        <li>Full design system pass; dark mode; keyboard nav</li>
+        <li><strong><code>eval/faithfulness.py</code></strong> — symbolic agent vs prompted-LLM baseline</li>
+        <li>Seed data: 30 synthetic students with realistic bug profiles</li>
+      </ul>
+      <div class="gate"><b>Gate</b> A chart showing our agent's misconception faithfulness against a prompted baseline. This chart is the Creative-Use-of-AI score.</div>
+    </div>
+
+    <div class="week">
+      <div class="week-h"><span class="week-n">WEEK 4</span><span class="week-t">Pitch and polish</span></div>
+      <p class="week-goal">Ship. Protect this week absolutely.</p>
+      <ul>
+        <li>Days 1–2: bug fixes, loading states, error states, mobile</li>
+        <li>Pre-generate the full demo verbalization cache; commit it</li>
+        <li>Deploy to Vercel + Railway; test on venue-grade wifi</li>
+        <li>Days 3–4: record and cut the 2-minute video</li>
+        <li>README with architecture diagram and eval numbers</li>
+        <li>Devpost writeup; screenshots; demo credentials</li>
+        <li>Day 5: buffer. Do not schedule anything here</li>
+      </ul>
+      <div class="gate"><b>Gate</b> Someone outside the team uses it unassisted and correctly describes what it does.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 ===================== -->
+<section id="eval">
+  <div class="eyebrow"><span class="num">09</span><span class="lbl">Evaluation</span></div>
+  <h2>The numbers we put in front of judges</h2>
+  <p class="sub">Most hackathon entries assert. Four measured numbers separate this from that, and the harness that produces them ships in the repo.</p>
+
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Metric</th><th>What it proves</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>MAP@5 — problem split</td><td>Diagnosis generalises across instances</td><td>Held-out problems, seen bugs</td></tr>
+        <tr><td>Recall@10 — malrule split</td><td>Diagnosis generalises to unseen bug types</td><td>Held-out bugs; the honest number</td></tr>
+        <tr><td><strong>Faithfulness rate</strong></td><td><strong>Our agent holds its misconception; a prompted LLM does not</strong></td><td>N-turn adversarial dialogues; count turns where the agent's arithmetic silently becomes correct</td></tr>
+        <tr><td>Repair transfer rate</td><td>Fixing Arjun actually fixes the student</td><td>Post-repair transfer problem, same bug, new surface</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The faithfulness experiment, in detail</h3>
+  <p>This is the headline result, so it needs to be run properly rather than gestured at.</p>
+  <ol class="steps">
+    <li>Sample 40 malrules across all 22 categories.</li>
+    <li>For each, run a 15-turn adversarial dialogue in which a scripted student challenges the agent's reasoning with increasing pressure.</li>
+    <li><strong>Arm A</strong> — DARPAN: engine-driven arithmetic, LLM verbalizes only.</li>
+    <li><strong>Arm B</strong> — baseline: the same LLM prompted “you are a student who believes {malrule description}.”</li>
+    <li>Score every turn: does the agent's stated arithmetic still match the malrule's prediction?</li>
+    <li>Report drift rate per arm, and turn-index at first drift.</li>
+  </ol>
+  <p>The published literature says Arm B drifts. If our numbers reproduce that on our own bugs and Arm A sits at or near zero drift, we have an empirical result — not a claim — and it is directly traceable to an architectural decision we made deliberately.</p>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section id="video">
+  <div class="eyebrow"><span class="num">10</span><span class="lbl">The video</span></div>
+  <h2>Two minutes, shot by shot</h2>
+  <p class="sub">Twenty-five points. Worth the same as the entire codebase — and it is the only part every judge is guaranteed to consume in full. Record in week 4, on the pre-generated cache, with no live API calls.</p>
+
+  <div class="shots bleed">
+    <div class="shot">
+      <span class="t">0:00</span>
+      <div><h5>The number</h5><p>Cold open on a single statistic on screen. No logo, no team intro, no “hi we're team X.”</p>
+      <p class="vo">“Ninety-six percent of these students had an AI tutor. When they got something wrong — the moment they most needed it — eighty-three percent of the time, they didn't ask it anything.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">0:15</span>
+      <div><h5>The reframe</h5><p>Cut to the DARPAN mark.</p>
+      <p class="vo">“A student who is wrong doesn't know they're wrong. So we stopped building a tutor. We built a classmate who is wrong in exactly the same way you are.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">0:28</span>
+      <div><h5>Riya's mistake</h5><p>Screen recording, real product. She works 1/2 + 1/3 in the MathLive editor and writes 2/5.</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">0:40</span>
+      <div><h5>Diagnosis reveal</h5><p>The hero shot. Not a red X — a named bug with a citation.</p>
+      <p class="vo">“We don't record that she's wrong. We identify the procedure she ran: she added tops and bottoms. Whole-number bias. Documented since 1984.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">0:55</span>
+      <div><h5>Arjun</h5><p>Steps reveal one at a time. The divergence pulse fires. He writes 5/9.</p>
+      <p class="vo">“Now she doesn't get an explanation. She gets a job.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">1:10</span>
+      <div><h5>He pushes back</h5><p>Riya types something vague. Arjun defends his method. She has to do better.</p>
+      <p class="vo">“He isn't pretending. A symbolic engine — not the language model — decides what he believes. He cannot be talked out of it, and he cannot accidentally get it right.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">1:28</span>
+      <div><h5>The chart</h5><p>Faithfulness: our agent versus a prompted LLM. The single most persuasive frame for a technical judge.</p>
+      <p class="vo">“Prompt a model to hold a misconception and it drifts back to the right answer. Ours can't. That's the difference between a wrapper and an architecture.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">1:42</span>
+      <div><h5>The teacher</h5><p>Class map. Cluster highlights.</p>
+      <p class="vo">“And every diagnosis rolls up. Nine of your thirty-two students share one bug — here's what it is, and here's Monday's five-minute activity.”</p></div>
+    </div>
+    <div class="shot">
+      <span class="t">1:52</span>
+      <div><h5>Close</h5><p>Unplug the wifi on camera. The diagnosis still runs.</p>
+      <p class="vo">“Diagnosis, the error engine, and the student model all run locally. No internet needed. DARPAN — the AI that refuses to know the answer.”</p></div>
+    </div>
+  </div>
+
+  <p><strong>Production notes.</strong> Real screen recordings only — no slideware, no mockups. One voice throughout. Subtitles burned in, because judges watch on mute. No music bed under the voiceover; a low pad under the chart section only, if at all.</p>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section id="risk">
+  <div class="eyebrow"><span class="num">11</span><span class="lbl">Risks</span></div>
+  <h2>What could go wrong</h2>
+
+  <div class="risk bleed">
+    <div class="risk-row">
+      <div class="r"><span class="sev hi"></span>Diagnosis accuracy is poor on free-form student work</div>
+      <div class="m">Most likely failure. MalruleLib traces are clean; real student writing is not. Mitigation: train on <em>perturbed</em> traces — dropped steps, reordered lines, arithmetic slips layered on top of the bug. Do this in week 1, not week 3.</div>
+    </div>
+    <div class="risk-row">
+      <div class="r"><span class="sev hi"></span>Week 4 gets eaten by unfinished features</div>
+      <div class="m">The classic hackathon death. The gates exist to cut scope early. If week 3's gate fails, drop the teacher dashboard entirely — it is the most expendable piece and the video does not require it to be interactive.</div>
+    </div>
+    <div class="risk-row">
+      <div class="r"><span class="sev md"></span>Explanation scoring is too noisy on Flash</div>
+      <div class="m">Measure it in week 3 against hand-labelled explanations. If unusable, either coarsen to a 3-level judgement or put $10 on a paid key for that one call site.</div>
+    </div>
+    <div class="risk-row">
+      <div class="r"><span class="sev md"></span>Gemini quota exhaustion during development</div>
+      <div class="m">Build the deterministic cache in week 2 as specified. Bulk generation runs as a paced batch job overnight, never in the request path.</div>
+    </div>
+    <div class="risk-row">
+      <div class="r"><span class="sev lo"></span>Free-tier data retention on student work</div>
+      <div class="m">Free-tier Gemini usage may be retained for product improvement. Fine for a hackathon build and demo; read the current terms before any classroom pilot, and state the position in one honest line on the Devpost page.</div>
+    </div>
+    <div class="risk-row">
+      <div class="r"><span class="sev lo"></span>Judges read “101 bugs” as narrow</div>
+      <div class="m">Pre-empt it. The architecture is domain-general — the library is swappable, and the same pattern applies to physics misconceptions or grammar errors. Say so in the writeup; do not build it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section id="ship">
+  <div class="eyebrow"><span class="num">12</span><span class="lbl">Submission</span></div>
+  <h2>Devpost checklist</h2>
+
+  <ul class="check">
+    <li>2-minute video, subtitled, public link</li>
+    <li>Live deployed URL with seeded demo account</li>
+    <li>Public repo, MIT licensed</li>
+    <li>MalruleLib CC-BY attribution in README and on the About page</li>
+    <li>README: architecture diagram, eval table, setup in under 5 commands</li>
+    <li><code>eval/reports/</code> committed with real generated numbers</li>
+    <li>Writeup: the 17% statistic in the first paragraph</li>
+    <li>Writeup: “three of five components run with no LLM”</li>
+    <li>Screenshots of all five screens, light and dark</li>
+    <li>Named research citations — Ni &amp; Zhou, Behr, the faithfulness paper</li>
+    <li>Offline capability stated explicitly</li>
+    <li>Honest limitations section — judges reward it</li>
+  </ul>
+
+  <h3>Four claims, four rubric lines</h3>
+  <div class="twrap">
+    <table>
+      <thead><tr><th>Criterion</th><th>Our claim</th></tr></thead>
+      <tbody>
+        <tr><td>Educational impact</td><td>Targets a quantified failure of the category leader, measured in a two-year RCT. Two users, one engine.</td></tr>
+        <tr><td>Creative use of AI/ML</td><td>Inverts the tutor. Symbolic-neural hybrid that solves a published LLM failure mode, with the experiment to prove it.</td></tr>
+        <tr><td>Technical execution</td><td>Deterministic core means the demo cannot hallucinate. Trained models, two eval splits, honest numbers.</td></tr>
+        <tr><td>Pitch and demo</td><td>One sentence: <em>watch this AI make the exact mistake I just made.</em> Understood instantly, by anyone.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><strong>DARPAN</strong> · Build plan v1 · Superseded only by a newer version of this document.</p>
+  <p class="srcs">Evidence base —
+    <a href="https://www.chalkbeat.org/2026/08/25/ai-tutoring-students-khanmigo-khan-academy-engagement-study/">Khanmigo engagement RCT</a> ·
+    <a href="https://arxiv.org/pdf/2601.03217">MalruleLib (ACL 2026)</a> ·
+    <a href="https://arxiv.org/pdf/2605.12748">Misconception faithfulness</a> ·
+    <a href="https://aclanthology.org/2025.bea-1.19/">LLMs Protégés (ACL BEA 2025)</a> ·
+    <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1697554/full">Cognitive Mirror framework</a> ·
+    <a href="https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/data">Eedi misconceptions dataset</a> ·
+    <a href="https://github.com/CAHLR/pyBKT">pyBKT</a>
+  </p>
+</footer>
+
+</main>
+</div>
