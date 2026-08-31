@@ -1,0 +1,360 @@
+{
+ "absolute_value.absolute_value_distributes": [
+  "absolute_value"
+ ],
+ "absolute_value.absolute_value_makes_positive": [
+  "absolute_value_equation",
+  "absolute_value_inequality"
+ ],
+ "absolute_value.inequality_direction_confusion": [
+  "absolute_value_inequality"
+ ],
+ "algebra.cancel_across_equals": [
+  "solve_equation"
+ ],
+ "algebra.change_side_change_sign": [
+  "solve_equation"
+ ],
+ "algebra.distribute_over_non_distributive": [
+  "algebra_expansion"
+ ],
+ "algebra.divide_one_term_only": [
+  "solve_two_step_equation"
+ ],
+ "algebra.forget_negative_division": [
+  "inequality_solve"
+ ],
+ "algebra.variable_letter_has_value": [
+  "algebra_solve"
+ ],
+ "buggy_addition.add_all_digits": [
+  "addition"
+ ],
+ "buggy_addition.carry_adds_to_same_column": [
+  "addition"
+ ],
+ "buggy_addition.carry_not_reset": [
+  "addition"
+ ],
+ "buggy_addition.left_justify": [
+  "addition"
+ ],
+ "buggy_addition.single_digit_linked": [
+  "addition"
+ ],
+ "buggy_addition.write_carry_forget_units": [
+  "addition"
+ ],
+ "buggy_multiplication.column_mimics_addition": [
+  "multiplication"
+ ],
+ "buggy_subtraction.borrow_into_1_equals_10": [
+  "subtraction"
+ ],
+ "buggy_subtraction.borrow_writes_10": [
+  "subtraction"
+ ],
+ "buggy_subtraction.diff_0_n_equals_0": [
+  "subtraction"
+ ],
+ "buggy_subtraction.diff_n_0_equals_0": [
+  "subtraction"
+ ],
+ "buggy_subtraction.forget_borrow_over_blanks": [
+  "subtraction"
+ ],
+ "buggy_subtraction.left_ten_ok": [
+  "subtraction"
+ ],
+ "buggy_subtraction.move_over_zero_borrow": [
+  "subtraction"
+ ],
+ "decimals.ignore_decimal_point": [
+  "division",
+  "multiplication"
+ ],
+ "decimals.longer_is_larger": [
+  "decimal_comparison"
+ ],
+ "decimals.right_align_decimals": [
+  "addition",
+  "mixed",
+  "subtraction"
+ ],
+ "decimals.shorter_is_larger": [
+  "comparison"
+ ],
+ "decimals.whole_number_thinking": [
+  "addition",
+  "comparison",
+  "multiplication",
+  "subtraction"
+ ],
+ "exponents.add_exponents_for_power_of_power": [
+  "power_of_power"
+ ],
+ "exponents.distribute_exponent_over_addition": [
+  "exponent_over_sum"
+ ],
+ "exponents.forget_exponent_on_coefficient": [
+  "power_of_power"
+ ],
+ "exponents.multiply_base_by_exponent": [
+  "exponentiation"
+ ],
+ "exponents.multiply_exponents_when_multiplying_powers": [
+  "multiply_powers"
+ ],
+ "exponents.negative_exponent_makes_negative": [
+  "negative_exponent"
+ ],
+ "exponents.zero_exponent_equals_zero": [
+  "zero_exponent"
+ ],
+ "factoring.incomplete_factoring": [
+  "factoring"
+ ],
+ "factoring.sign_errors_in_factoring": [
+  "factoring"
+ ],
+ "factoring.sum_of_squares_factors": [
+  "factoring"
+ ],
+ "fractions.add_numerators_denominators": [
+  "fraction_addition"
+ ],
+ "fractions.common_denominator_numerator": [
+  "fraction_addition"
+ ],
+ "fractions.denominator_comparison_error": [
+  "fraction_comparison",
+  "fraction_ordering"
+ ],
+ "fractions.ignore_denominators": [
+  "fraction_addition",
+  "fraction_division",
+  "fraction_multiplication",
+  "fraction_subtraction"
+ ],
+ "fractions.keep_common_denominator_for_multiplication": [
+  "fraction_multiplication"
+ ],
+ "fractions.multiply_across_for_division": [
+  "fraction_division"
+ ],
+ "fractions.natural_number_bias_numerator_only": [
+  "fraction_comparison"
+ ],
+ "fractions.subtract_across": [
+  "fraction_subtraction"
+ ],
+ "functions.function_distributive_property": [
+  "function_evaluation_with_sum"
+ ],
+ "functions.function_notation_is_multiplication": [
+  "function_evaluation"
+ ],
+ "functions.same_input_different_outputs_ok": [
+  "function_definition",
+  "function_definition_graph",
+  "function_definition_mapping",
+  "function_definition_table",
+  "function_definition_word"
+ ],
+ "functions.scalar_multiplication_inside_or_outside_same": [
+  "function_evaluation"
+ ],
+ "geometry.count_net_perimeter_as_surface_area": [
+  "surface_area_from_net",
+  "surface_area_word_problem"
+ ],
+ "geometry.same_area_same_perimeter": [
+  "composite_shape_comparison",
+  "fencing_word_problem",
+  "rectangle_perimeter_comparison",
+  "square_vs_rectangle_comparison",
+  "triangle_perimeter_comparison"
+ ],
+ "geometry.same_perimeter_same_area": [
+  "rectangle_area_comparison"
+ ],
+ "geometry.volume_formula_for_surface_area": [
+  "surface_area_cube",
+  "surface_area_rectangular_prism"
+ ],
+ "graphing.ignore_coordinate_signs": [
+  "coordinate_plotting",
+  "distance_calculation",
+  "midpoint_calculation",
+  "quadrant_identification"
+ ],
+ "linear_equations.confuse_slope_and_intercept_roles": [
+  "identify_slope",
+  "identify_y_intercept",
+  "write_equation"
+ ],
+ "linear_equations.slope_direction_confusion": [
+  "describe_slope_direction"
+ ],
+ "linear_equations.slope_is_delta_x_over_delta_y": [
+  "slope_calculation",
+  "slope_calculation_real_world"
+ ],
+ "measurement.inverted_conversion_factor": [
+  "unit_conversion"
+ ],
+ "measurement.wrong_conversion_factor": [
+  "unit_conversion"
+ ],
+ "multiplication_division.alignment_error_in_multi_digit": [
+  "multiplication"
+ ],
+ "multiplication_division.divide_larger_by_smaller_always": [
+  "division"
+ ],
+ "multiplication_division.division_makes_smaller": [
+  "division"
+ ],
+ "multiplication_division.forget_to_add_carried_number": [
+  "multiplication"
+ ],
+ "multiplication_division.multiplication_makes_bigger": [
+  "multiplication"
+ ],
+ "negative_numbers.larger_absolute_value_always_wins": [
+  "addition",
+  "comparison",
+  "division",
+  "multiplication",
+  "subtraction"
+ ],
+ "negative_numbers.multiplication_rule_for_addition": [
+  "negative_addition",
+  "negative_subtraction",
+  "sequential_operations"
+ ],
+ "negative_numbers.negative_swaps_operation": [
+  "arithmetic"
+ ],
+ "negative_numbers.negative_times_negative_negative": [
+  "distributive",
+  "equation",
+  "mixed",
+  "multiplication"
+ ],
+ "negative_numbers.two_negatives_always_positive": [
+  "multi_step",
+  "negative_addition",
+  "negative_subtraction"
+ ],
+ "order_of_operations.addition_before_subtraction_always": [
+  "order_of_operations"
+ ],
+ "order_of_operations.ignore_parentheses": [
+  "order_of_operations"
+ ],
+ "order_of_operations.multiplication_before_division_always": [
+  "order_of_operations"
+ ],
+ "order_of_operations.pemdas_strictly_sequential": [
+  "order_of_operations"
+ ],
+ "order_of_operations.strict_left_to_right": [
+  "order_of_operations"
+ ],
+ "percentages.add_percentages_directly": [
+  "percentage_sequential"
+ ],
+ "percentages.percent_equals_decimal": [
+  "percentage_calculation",
+  "percentage_conversion"
+ ],
+ "percentages.percentage_as_index": [
+  "percentage"
+ ],
+ "percentages.reverse_percentage_error": [
+  "percentage_relationship"
+ ],
+ "radicals.add_under_common_root": [
+  "radical_addition",
+  "radical_mixed",
+  "radical_subtraction"
+ ],
+ "radicals.distribute_square_root_over_addition": [
+  "square_root_sum_of_squares"
+ ],
+ "radicals.negative_outside_same_as_inside": [
+  "negative_square_root"
+ ],
+ "radicals.square_root_equals_plus_minus": [
+  "square_root"
+ ],
+ "ratios_proportions.additive_instead_of_multiplicative": [
+  "compound_scaling",
+  "finding_scale_factor",
+  "mixture_scaling",
+  "part_to_whole",
+  "proportion",
+  "ratio_scaling",
+  "recipe_scaling",
+  "shape_scaling",
+  "speed_scaling"
+ ],
+ "ratios_proportions.each_fraction_digit_is_ratio": [
+  "ratio_simplification"
+ ],
+ "ratios_proportions.ratio_as_division_only": [
+  "finding_total_from_part",
+  "inverse_ratio_application",
+  "part_to_whole_fraction",
+  "ratio_application"
+ ],
+ "ratios_proportions.swap_ratios_or_units": [
+  "proportion_setup"
+ ],
+ "rounding.decimal_places_same_as_sig_figs": [
+  "round_to_sig_figs"
+ ],
+ "scientific_notation.add_coefficients_when_multiplying": [
+  "scientific_notation_multiplication"
+ ],
+ "scientific_notation.count_all_zeros_for_exponent": [
+  "scientific_notation_conversion"
+ ],
+ "scientific_notation.wrong_exponent_sign": [
+  "scientific_notation_conversion"
+ ],
+ "statistics.ignore_outliers_effect": [
+  "representativeness"
+ ],
+ "statistics.mean_without_understanding": [
+  "statistical_interpretation"
+ ],
+ "statistics.mode_must_exist": [
+  "mode"
+ ],
+ "subtraction.always_borrow_left": [
+  "subtraction"
+ ],
+ "subtraction.borrow_from_bottom": [
+  "subtraction"
+ ],
+ "subtraction.borrow_no_decrement": [
+  "subtraction"
+ ],
+ "subtraction.decompose_by_place_value_label": [
+  "place_value_decomposition"
+ ],
+ "subtraction.diff_0_n_equals_n": [
+  "subtraction"
+ ],
+ "subtraction.no_column_limit": [
+  "addition"
+ ],
+ "subtraction.smaller_from_larger": [
+  "subtraction"
+ ],
+ "subtraction.stops_borrow_at_zero": [
+  "subtraction"
+ ]
+}
