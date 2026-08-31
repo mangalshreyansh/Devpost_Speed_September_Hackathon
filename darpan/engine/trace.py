@@ -68,6 +68,38 @@ def _normalise(step: Any) -> str:
     return " ".join(str(step).split())
 
 
+def _tidy(steps: list[str], problem_text: str) -> list[str]:
+    """
+    Strip the noise MalruleLib traces carry so working reads like working.
+
+    Two artefacts show up almost everywhere: the first step restates the
+    problem, which the interface already displays above the trace, and the
+    final answer is emitted twice because the algorithms report a result and
+    then a simplified result that is often identical.
+
+    Both are harmless in a benchmark CSV and both look like sloppiness when a
+    student is reading the lines one at a time. The same rules are applied to
+    the correct and buggy traces so the two stay aligned and the divergence
+    index still means what it says.
+    """
+    problem = _normalise(problem_text).lower()
+    cleaned: list[str] = []
+
+    for i, step in enumerate(steps):
+        text = _normalise(step)
+        if not text:
+            continue
+        if i == 0:
+            bare = text.lower()
+            if bare == problem or bare.startswith("problem:") or bare in problem:
+                continue
+        if cleaned and cleaned[-1] == text:
+            continue  # the repeated final answer
+        cleaned.append(text)
+
+    return cleaned or [_normalise(s) for s in steps if _normalise(s)]
+
+
 def divergence_index(correct: list[str], buggy: list[str]) -> Optional[int]:
     """
     First index at which the two step sequences differ.
@@ -97,8 +129,8 @@ def build(malrule_id: str, seed: int, level: int = 5, template: Optional[str] = 
     malrule_solution = malrule.solve(problem)
     correct_solution = correct.solve(problem)
 
-    correct_steps = [_normalise(s) for s in correct_solution.steps]
-    malrule_steps = [_normalise(s) for s in malrule_solution.steps]
+    correct_steps = _tidy(correct_solution.steps, problem.text)
+    malrule_steps = _tidy(malrule_solution.steps, problem.text)
 
     correct_verbose: list[str] = []
     malrule_verbose: list[str] = []
