@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-08-31T18:37:19.530199+00:00",
-  "samples_per_bug": 8,
+  "generated_at": "2026-08-31T20:06:40.013689+00:00",
+  "samples_per_bug": 5,
   "bugs_evaluated": 102,
   "summary": {
     "answer+steps": {
-      "n": 816,
-      "top1": 0.9938725490196079,
+      "n": 510,
+      "top1": 0.9921568627450981,
       "top3": 1.0,
       "top5": 1.0,
-      "mrr": 0.9969362745098039,
+      "mrr": 0.996078431372549,
       "recall_any": 1.0
     },
     "answer_only": {
-      "n": 816,
-      "top1": 0.9240196078431373,
+      "n": 510,
+      "top1": 0.907843137254902,
       "top3": 1.0,
       "top5": 1.0,
-      "mrr": 0.9611928104575165,
+      "mrr": 0.9529411764705881,
       "recall_any": 1.0
     }
   },
@@ -24,13 +24,13 @@
   "imperfect_bugs": {
     "order_of_operations.ignore_parentheses": {
       "pool_size": 3,
-      "top1": 7,
-      "n": 8
+      "top1": 4,
+      "n": 5
     },
     "order_of_operations.pemdas_strictly_sequential": {
       "pool_size": 3,
-      "top1": 4,
-      "n": 8
+      "top1": 2,
+      "n": 5
     }
   }
 }
