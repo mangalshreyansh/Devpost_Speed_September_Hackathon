@@ -1,0 +1,208 @@
+"""
+DARPAN HTTP API.
+
+Thin. All the thinking lives in engine/, diagnosis/ and dialogue/; this layer
+only translates between HTTP and those.
+
+Run:  uvicorn api.main:app --reload --port 8000
+"""
+
+from __future__ import annotations
+
+import random
+import sys
+from pathlib import Path
+from typing import Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from diagnosis import executable
+from engine import registry, trace as trace_mod
+
+from .session import SessionStore
+
+app = FastAPI(
+    title="DARPAN",
+    description="An AI classmate that makes your mistakes, so you have to fix them.",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+store = SessionStore(use_model=True)
+
+
+# ---------------------------------------------------------------------------
+# schemas
+# ---------------------------------------------------------------------------
+
+class ProblemOut(BaseModel):
+    malrule_id: str
+    malrule_name: str
+    category: str
+    seed: int
+    problem_text: str
+    problem_hash: str
+    step_count: int = Field(description="How many steps the correct method takes")
+
+
+class DiagnoseIn(BaseModel):
+    malrule_id: str
+    seed: int
+    answer: str
+    steps: Optional[list[str]] = None
+
+
+class StartIn(DiagnoseIn):
+    pass
+
+
+class MessageIn(BaseModel):
+    text: str
+
+
+class TransferIn(BaseModel):
+    answer: str
+
+
+# ---------------------------------------------------------------------------
+# catalogue
+# ---------------------------------------------------------------------------
+
+@app.get("/api/health")
+def health() -> dict:
+    return {
+        "status": "ok",
+        "malrules": len(registry.specs()),
+        "categories": len(registry.by_category()),
+        "model_available": store.verbalizer.llm.available,
+        "cache": store.verbalizer.llm.cache.stats,
+    }
+
+
+@app.get("/api/malrules")
+def malrules() -> list[dict]:
+    """The full misconception catalogue, grouped for the teacher view."""
+    return [
+        {
+            "id": s.id,
+            "name": s.name,
+            "category": s.category,
+            "display_category": s.display_category,
+            "description": s.description,
+        }
+        for s in registry.specs()
+    ]
+
+
+@app.get("/api/problem", response_model=ProblemOut)
+def problem(malrule_id: Optional[str] = None, seed: Optional[int] = None) -> ProblemOut:
+    """
+    Serve a problem that is capable of exposing a given misconception.
+
+    Uses build_usable rather than build, so we never hand a student a problem on
+    which the bug happens to produce the right answer.
+    """
+    if malrule_id is None:
+        malrule_id = random.choice([s.id for s in registry.specs()])
+    if malrule_id not in {s.id for s in registry.specs()}:
+        raise HTTPException(404, f"unknown malrule: {malrule_id}")
+
+    seed = seed if seed is not None else random.randint(1, 10_000)
+    t = trace_mod.build_usable(malrule_id, seed=seed)
+    if t is None:
+        raise HTTPException(422, f"no teachable problem for {malrule_id}")
+
+    spec = registry.get(malrule_id)
+    return ProblemOut(
+        malrule_id=malrule_id,
+        malrule_name=spec.name,
+        category=spec.display_category,
+        seed=t.seed,
+        problem_text=t.problem_text,
+        problem_hash=t.problem_hash,
+        step_count=len(t.correct_steps),
+    )
+
+
+# ---------------------------------------------------------------------------
+# diagnosis
+# ---------------------------------------------------------------------------
+
+@app.post("/api/diagnose")
+def diagnose(body: DiagnoseIn) -> dict:
+    """
+    Identify the procedure the student ran.
+
+    Returns an empty candidate list when no known bug explains the work. That is
+    a real answer, not a failure: it usually means an arithmetic slip rather
+    than a misconception, and the interface should say so rather than invent a
+    diagnosis to fill the space.
+    """
+    t = trace_mod.build(body.malrule_id, seed=body.seed)
+    candidates = executable.diagnose_from_provenance(
+        body.malrule_id, body.seed, body.answer, body.steps
+    )
+    correct = executable._answers_equal(body.answer, t.correct_answer)
+
+    # A candidate only counts as a diagnosis if it actually REPRODUCES the
+    # student's answer. Ranking alone is not evidence: every candidate gets a
+    # score, so the best of a bad set still comes back first, and naming a
+    # misconception the student did not commit is worse than saying nothing.
+    # It tells them they hold a faulty rule when they made an arithmetic slip,
+    # and it burns the credibility the whole product runs on.
+    explains = [c for c in candidates if c.answer_match]
+
+    return {
+        "is_correct": correct,
+        "candidates": [c.to_dict() for c in explains[:5]],
+        "diagnosed": explains[0].to_dict() if explains and not correct else None,
+        "explanation": (
+            "correct" if correct
+            else "misconception" if explains
+            else "no known misconception explains this, likely a slip"
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# repair session
+# ---------------------------------------------------------------------------
+
+@app.post("/api/session")
+def start_session(body: StartIn) -> dict:
+    session = store.start(body.malrule_id, body.seed, body.answer, body.steps)
+    return session.to_dict()
+
+
+@app.get("/api/session/{session_id}")
+def get_session(session_id: str) -> dict:
+    session = store.get(session_id)
+    if session is None:
+        raise HTTPException(404, "session not found")
+    return session.to_dict()
+
+
+@app.post("/api/session/{session_id}/message")
+def send_message(session_id: str, body: MessageIn) -> dict:
+    if store.get(session_id) is None:
+        raise HTTPException(404, "session not found")
+    if not body.text.strip():
+        raise HTTPException(422, "empty message")
+    return store.message(session_id, body.text).to_dict()
+
+
+@app.post("/api/session/{session_id}/transfer")
+def submit_transfer(session_id: str, body: TransferIn) -> dict:
+    if store.get(session_id) is None:
+        raise HTTPException(404, "session not found")
+    return store.submit_transfer(session_id, body.answer).to_dict()
