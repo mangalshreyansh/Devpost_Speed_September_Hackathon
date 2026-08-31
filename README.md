@@ -1,0 +1,150 @@
+# DARPAN
+
+**Diagnostic Agent for Repairing Persistent Algorithmic Notions**
+*दर्पण, "mirror"*
+
+An AI classmate that makes your mistakes, so you have to fix them.
+
+---
+
+## The problem
+
+A two year randomised trial across 18 Tennessee schools gave middle schoolers an
+AI tutor. 96% tried it. The median student used it on a third of their practice
+days. And in only **17% of sessions where they made a mistake** did they ask it
+anything at all.
+
+That is the failure mode of the whole category. A student who is wrong does not
+know they are wrong, so a tool that waits to be asked never reaches the person
+who most needs it. Meanwhile the richest signal in education, the *specific
+shape* of a student's error, gets thrown away and recorded as a red X.
+
+## The inversion
+
+DARPAN never explains anything. It identifies the exact faulty procedure a
+student executed, then produces a peer, Arjun, who runs that same faulty
+procedure on a fresh problem. The student has to find his error and explain it
+to him.
+
+You cannot farm it for answers. It does not have any.
+
+| | Conventional AI tutor | DARPAN |
+|---|---|---|
+| Initiative | Student asks, AI answers | AI asks, student answers |
+| Success | Student receives an explanation | Student produces an explanation |
+| Cheating | Can be farmed for answers | Structurally has no answers to give |
+| Wrong answer | "Try again" | The fuel for the entire loop |
+
+## Why the peer is believable
+
+Published work ([Simulating Students or Sycophantic Problem
+Solving?](https://arxiv.org/pdf/2605.12748)) shows that an LLM prompted to hold a
+misconception **drifts**: it agrees it is confused, then quietly solves the
+problem correctly a few turns later. Every teachable agent product in the market
+is built on that sand.
+
+DARPAN does not prompt the misconception. It *executes* it. Arjun's arithmetic
+comes from a deterministic symbolic engine over 102 executable malrules. The
+language model never decides what he believes, it only puts the engine's output
+into a thirteen year old's voice, and every line it produces is checked against
+the engine's trace before the student sees it.
+
+Two rules, enforced in `dialogue/guardrail.py`:
+
+1. While Arjun holds the bug, the correct answer may never appear in his speech.
+2. Once he is convinced, it *must* appear. A concession that does not state the
+   correction teaches nothing.
+
+## Results
+
+Measured, reproducible, committed under `eval/reports/`.
+
+**Diagnosis** (`python eval/diagnosis_baseline.py`), 8 problems across each of
+102 bugs:
+
+| Condition | top-1 | top-3 | MRR |
+|---|---|---|---|
+| Answer plus working | **99.4%** | 100% | 0.997 |
+| Answer only | 92.4% | 100% | 0.961 |
+
+**Robustness** (`python eval/robustness.py`), with realistic student noise
+layered on top of the misconception:
+
+| Condition | top-1 |
+|---|---|
+| Clean | 99.5% |
+| Dropped steps | 99.3% |
+| Reordered steps | 99.3% |
+| Arithmetic slip in answer | 97.9% |
+| Realistic mixture | 94.6% |
+| Answer only, no working | 92.8% |
+
+This result changed the architecture. The original plan was to fine tune a
+retriever and cross encoder for diagnosis. Symbolic execution beat what that
+model would plausibly have achieved, and held up under noise, so training one
+would have been decoration. That decision is documented rather than hidden.
+
+## Architecture
+
+Five components. Three of them never touch a network.
+
+| | Component | Implementation | Network |
+|---|---|---|---|
+| 1 | Misconception diagnosis | Symbolic execution over the malrule library | no |
+| 2 | Error engine | MalruleLib, deterministic step traces | no |
+| 3 | Verbalizer | Templates, optionally rewritten by Gemini | yes |
+| 4 | Explanation scoring | IDF weighted heuristic, optionally raised by Gemini | yes |
+| 5 | Misconception tracer | Bayesian knowledge tracing over bugs, not skills | no |
+
+Unplug the internet and DARPAN still diagnoses the misconception, still
+generates a faithful wrong working peer, and still updates the student model. It
+just goes quiet.
+
+That claim is enforced, not asserted. `tests/test_boundaries.py` fails the build
+if any module outside `dialogue/llm.py` imports a network client.
+
+## Running it
+
+```bash
+pip install -r requirements.txt
+
+python scripts/smoke_engine.py        # all 102 bugs load and produce traces
+python scripts/demo_conversation.py   # full repair loop, no API key needed
+python eval/diagnosis_baseline.py     # reproduce the diagnosis numbers
+python eval/robustness.py             # reproduce the robustness numbers
+pytest tests/                         # architectural boundary checks
+```
+
+Everything above runs offline. For Arjun to speak in his own voice rather than
+from templates, copy `.env.example` to `.env` and add a Gemini key. Note that
+Gemini quota is enforced per Google Cloud *project*, not per key, so multiple
+keys only add throughput if they come from different projects.
+
+Because the error engine is deterministic, verbalizations are cached by content
+hash and committed under `dialogue/cache/`. The same problem and bug hit the API
+exactly once, ever. A replayed session makes zero live calls.
+
+## Layout
+
+```
+darpan/
+  engine/       malrule registry, paired traces, divergence detection
+  diagnosis/    symbolic diagnosis, realistic student noise model
+  dialogue/     Arjun: belief state, guardrail, voice, scoring
+    llm.py      the only module that talks to a network
+  tracer/       Bayesian knowledge tracing over misconceptions
+  eval/         measurement harnesses and their committed reports
+  scripts/      smoke tests and demos
+  tests/        architectural boundary enforcement
+docs/
+  build-plan.html
+```
+
+## Licence and attribution
+
+Built on [MalruleLib](https://github.com/sonkar-lab/malrulelib) (Chen, Liu and
+Sonkar, ACL 2026), which is distributed under a non-commercial licence with a
+share-alike clause. Those terms carry over to this repository. See `LICENSE` and
+`NOTICE`.
+
+DARPAN is a non-commercial educational research project.

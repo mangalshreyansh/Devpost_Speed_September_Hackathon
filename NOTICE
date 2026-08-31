@@ -1,0 +1,33 @@
+DARPAN
+Copyright (c) 2026 Shreyansh Mangal
+
+This project bundles third-party work. Attribution as required by their licenses:
+
+-------------------------------------------------------------------------------
+MalruleLib
+    darpan/engine/malrulelib/
+    Copyright (c) 2024-2025 MalruleLib Authors
+    https://github.com/sonkar-lab/malrulelib
+    Licensed under the MalruleLib Non-Commercial License (see that directory).
+
+    Chen, X., Liu, N., and Sonkar, S. "MalruleLib: Large-Scale Executable
+    Misconception Reasoning with Step Traces for Modeling Student Thinking in
+    Mathematics." ACL 2026 (Main). https://arxiv.org/abs/2601.03217
+
+    Vendored at commit 8ddedfb637405ae1dc7483b068e3df39b9b7b575, unmodified.
+    The benchmark CSVs under data/ are omitted from this repository to keep it
+    small; they are regenerable with the library's own datagen.py.
+
+    Because MalruleLib carries a share-alike clause and DARPAN builds directly
+    on it, this entire repository is distributed under the same terms. See
+    LICENSE. DARPAN is a non-commercial educational research project.
+-------------------------------------------------------------------------------
+
+Research that shaped the design, cited rather than bundled:
+
+    Ni, Y. and Zhou, Y. "Teaching and Learning Fraction and Rational Numbers:
+    The Origins and Implications of Whole Number Bias." Educational
+    Psychologist 40(1), 2005.
+
+    Behr, M., Wachsmuth, I., Post, T., and Lesh, R. "Order and Equivalence of
+    Rational Numbers: A Clinical Teaching Experiment." JRME 15(5), 1984.

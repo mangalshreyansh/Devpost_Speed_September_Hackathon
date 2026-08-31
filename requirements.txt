@@ -1,0 +1,11 @@
+# Core: everything the offline system needs.
+python-dotenv>=1.0
+
+# LLM layer. Only dialogue/llm.py imports this; the rest of DARPAN runs without it.
+google-genai>=2.0
+
+# Knowledge tracing.
+pyBKT>=1.4
+
+# Tests.
+pytest>=8.0

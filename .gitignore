@@ -1,0 +1,29 @@
+# Secrets. Never commit.
+.env
+.env.*
+!.env.example
+
+# Vendored benchmark CSVs: 29 MB, regenerable with
+#   python engine/malrulelib/datagen.py --samples N --output data.csv
+# DARPAN does not read them. The malrule source code IS committed.
+darpan/engine/malrulelib/data/*.csv
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+node_modules/
+.next/
+out/
+dist/
+build/
+
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
