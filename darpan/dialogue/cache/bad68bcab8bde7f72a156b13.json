@@ -1,0 +1,12 @@
+{
+ "text": "Yeah I see step 3, but why is 5 + 9 = 14 wrong?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.add_numerators_denominators",
+   "8cc89208",
+   "defend2",
+   "challenged"
+  ]
+ }
+}

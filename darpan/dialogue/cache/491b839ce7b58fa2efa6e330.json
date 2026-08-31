@@ -1,0 +1,12 @@
+{
+ "text": "Wait, I just did 5/2 + 9/7 and got 14/9, why wouldn't that be right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.add_numerators_denominators",
+   "8cc89208",
+   "present",
+   "confident"
+  ]
+ }
+}

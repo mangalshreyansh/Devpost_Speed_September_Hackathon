@@ -1,0 +1,12 @@
+{
+ "text": "```json\n{\n  \"located_step\": null,\n  \"named_principle\": true,\n  \"depth\": 3,\n  \"quoted\": \"you need a common denominator because the denominator says how big each piece is\"\n}\n```",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "score",
+   "fractions.add_numerators_denominators",
+   "8cc89208",
+   "you need a common denominator because the denominator says how big each piece is"
+  ]
+ }
+}
