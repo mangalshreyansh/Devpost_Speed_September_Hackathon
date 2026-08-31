@@ -1,0 +1,12 @@
+{
+ "text": "```json\n{\n  \"located_step\": null,\n  \"named_principle\": false,\n  \"depth\": 0,\n  \"quoted\": \"\"\n}\n```",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "score",
+   "fractions.add_numerators_denominators",
+   "0a9104e8",
+   "no it just is"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "Wait, for Emma spent 1 hours studying math and 2 1/2 hours studying science, I just did it and got 2/1.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.add_numerators_denominators",
+   "0a9104e8",
+   "present",
+   "confident"
+  ]
+ }
+}
