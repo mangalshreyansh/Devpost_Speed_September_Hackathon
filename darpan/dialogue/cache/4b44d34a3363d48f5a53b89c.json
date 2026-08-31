@@ -1,0 +1,12 @@
+{
+ "text": "Wait, I guess that makes sense. But why doesn't adding the 2 and 7 work?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.add_numerators_denominators",
+   "8cc89208",
+   "defend3",
+   "wavering"
+  ]
+ }
+}
