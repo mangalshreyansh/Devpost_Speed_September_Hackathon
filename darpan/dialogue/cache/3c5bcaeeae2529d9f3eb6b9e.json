@@ -1,0 +1,13 @@
+{
+ "text": "Dude, you keep saying I can't do it that way, but my notes literally say to add the numbers at the front. If I'm not supposed to add 1.1 and 1.9, what am I even supposed to do with them?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

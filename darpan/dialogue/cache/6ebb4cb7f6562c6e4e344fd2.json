@@ -1,0 +1,13 @@
+{
+ "text": "Probably a big red checkmark because I used the exact formula from the textbook and got 9.2.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

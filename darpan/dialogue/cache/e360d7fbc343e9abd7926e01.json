@@ -1,0 +1,13 @@
+{
+ "text": "Why not? My teacher literally said you always have to borrow from the left column in subtraction so you don't mess up.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I literally just told you I don't know the answer because I'm stuck on whether we're supposed to multiply those two numbers or keep adding them. If you know what Mr. Davis wants us to do with the 1.1 and 1.9, just tell me already!",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

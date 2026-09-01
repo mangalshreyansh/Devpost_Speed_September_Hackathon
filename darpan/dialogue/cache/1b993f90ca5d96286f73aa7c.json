@@ -1,0 +1,13 @@
+{
+ "text": "I already checked it and everything lines up since I borrowed from the left for every column just like we're supposed to. Can you just tell me what number you actually got for it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

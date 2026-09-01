@@ -1,0 +1,13 @@
+{
+ "text": "I just told you, the mean is 9.2 because most of the numbers are like 8 and 9 so it totally fits the data set.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

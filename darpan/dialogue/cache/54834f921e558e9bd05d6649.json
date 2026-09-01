@@ -1,0 +1,13 @@
+{
+ "text": "I literally just said the answer is 9.2 because I added them all up to get 92 and divided by 10.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

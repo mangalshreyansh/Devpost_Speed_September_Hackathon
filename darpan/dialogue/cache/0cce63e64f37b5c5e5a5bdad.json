@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, you keep saying it's wrong without actually explaining why. I showed my math and the mean is literally 9.2, so what's supposedly wrong with that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk what you're on about, my working for 8223 and 1103 makes total sense to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "defend12",
+   "confident"
+  ]
+ }
+}

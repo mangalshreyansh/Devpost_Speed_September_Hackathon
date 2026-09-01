@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I added them all up to get 92 and divided by 10, which gives 9.2, so the mean is definitely 9.2 and it represents the data fine.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

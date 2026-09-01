@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher must be wrong then, because I literally used the exact formula from our textbook. 9.2 is right in the middle of all those 8s and 9s anyway, so obviously it represents the data.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

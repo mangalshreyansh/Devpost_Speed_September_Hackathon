@@ -1,0 +1,13 @@
+{
+ "text": "I already checked it like three times and 92 divided by 10 is definitely 9.2, so I don't know what else I'm supposed to be seeing.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

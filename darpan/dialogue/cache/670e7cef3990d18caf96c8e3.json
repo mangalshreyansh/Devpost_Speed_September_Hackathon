@@ -1,0 +1,12 @@
+{
+ "text": "wdym, what's actually wrong with it? looks totally fine to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "defend11",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I literally just added the numbers at the front and then added the powers like my notes said to.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

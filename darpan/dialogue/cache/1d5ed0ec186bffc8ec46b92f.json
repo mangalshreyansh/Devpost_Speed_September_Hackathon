@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with 9.20 out of 10.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "defend7",
+   "confident"
+  ]
+ }
+}

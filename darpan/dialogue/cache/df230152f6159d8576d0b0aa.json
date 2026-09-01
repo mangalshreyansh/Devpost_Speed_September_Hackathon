@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but what did your teacher actually say to do with the 1.1 and the 1.9 instead of adding them?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

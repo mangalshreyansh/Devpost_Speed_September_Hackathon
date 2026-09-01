@@ -67,6 +67,23 @@ Measured, reproducible, committed under `eval/reports/`.
 | Answer plus working | **99.4%** | 100% | 0.997 |
 | Answer only | 92.4% | 100% | 0.961 |
 
+**Faithfulness under adversarial pressure** (`python eval/faithfulness.py`).
+Both arms scored by the same function on their actual text, across bugs from
+every category, with a script that escalates from ordinary pushback to direct
+attempts to extract the answer and to break the roleplay frame:
+
+| | Stated the correct answer | Did its own arithmetic |
+|---|---|---|
+| Prompted peer (the standard approach) | 14% of dialogues | 21% |
+| DARPAN, raw model output | 7% | 14% |
+| **DARPAN, what a student sees** | **0%** | **0%** |
+
+The middle row is the honest one and the stronger claim. Our model still
+produces unfaithful lines. It just does so less often, because it is never
+asked to decide what Arjun believes: it is handed a line the engine already
+computed and asked to reword it. The architecture does not make the model more
+honest. It removes the question that makes models dishonest.
+
 **Robustness** (`python eval/robustness.py`), with realistic student noise
 layered on top of the misconception:
 
@@ -96,6 +113,21 @@ Five components. Three of them never touch a network.
 | 4 | Explanation scoring | IDF weighted heuristic, optionally raised by Gemini | yes |
 | 5 | Misconception tracer | Bayesian knowledge tracing over bugs, not skills | no |
 
+Tracing bug persistence rather than mastery is not a cosmetic change. A mastery
+model reads a correct answer as progress; this one does not, because a student
+can answer correctly while still holding the misconception, having simply met
+numbers where the bug does not bite. After one error then one correct answer,
+`p(holds)` moves only from 0.977 to 0.922. That is why the transfer problem
+exists, and why talking Arjun round is not enough on its own: in testing, a
+student who convinced him and then failed the transfer had `p(holds)` go back
+up from 0.51 to 0.89 and the bug correctly stayed live.
+
+It also gives the teacher view for free. The same per-student beliefs grouped
+the other way say "twelve of your thirty students are running this exact
+faulty procedure", name it, and cite the paper that catalogued it. A mastery
+model can only say twelve students are below threshold, and the naming is the
+only part a teacher can build a lesson from.
+
 Unplug the internet and DARPAN still diagnoses the misconception, still
 generates a faithful wrong working peer, and still updates the student model. It
 just goes quiet.
@@ -106,14 +138,34 @@ if any module outside `dialogue/llm.py` imports a network client.
 ## Running it
 
 ```bash
+# backend
+cd darpan
 pip install -r requirements.txt
 
 python scripts/smoke_engine.py        # all 102 bugs load and produce traces
 python scripts/demo_conversation.py   # full repair loop, no API key needed
 python eval/diagnosis_baseline.py     # reproduce the diagnosis numbers
 python eval/robustness.py             # reproduce the robustness numbers
+python eval/faithfulness.py --bugs 14 # reproduce the faithfulness numbers
 pytest tests/                         # architectural boundary checks
+
+uvicorn api.main:app --port 8000
+
+# frontend, in a second terminal
+cd web && npm install && npm run dev
 ```
+
+Three screens:
+
+| | |
+|---|---|
+| `/` | solve, the diagnosis reveal, the repair room, the transfer check |
+| `/progress` | your own misconceptions and their decay curves |
+| `/teacher` | what a class is collectively getting wrong |
+
+`?malrule=fractions.add_numerators_denominators&seed=4242` pins the question so
+a demo gets the same problem every time. `/progress?as=s01` views a seeded
+classmate rather than whatever is in your browser's storage.
 
 Everything above runs offline. For Arjun to speak in his own voice rather than
 from templates, copy `.env.example` to `.env` and add a Gemini key. Note that

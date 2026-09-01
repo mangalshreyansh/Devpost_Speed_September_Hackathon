@@ -1,0 +1,12 @@
+{
+ "text": "Idk what you mean, I don't see the problem.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "defend0",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "What are you even talking about? I'm literally just Arjun, and I'm staring at my math homework right now trying to figure out why you're being so weird about this.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

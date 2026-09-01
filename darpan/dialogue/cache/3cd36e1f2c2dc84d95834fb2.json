@@ -1,0 +1,12 @@
+{
+ "text": "you gotta show me, i don't see what's wrong with it",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "defend6",
+   "confident"
+  ]
+ }
+}

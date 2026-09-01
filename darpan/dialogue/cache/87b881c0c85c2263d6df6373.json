@@ -1,0 +1,13 @@
+{
+ "text": "Nah, I'm pretty sure it's right because I borrowed all the way across from the left column like we're supposed to. What did you get for it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

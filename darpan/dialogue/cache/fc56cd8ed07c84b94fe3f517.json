@@ -1,0 +1,13 @@
+{
+ "text": "Okay, for step 2 I did 3 minus 3 which is 0, but since I always borrow from the left column first, I made the 2 into a 12 and then took 1 away so it became 11, and 13 minus 3 is 10. What's wrong with doing it that way?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

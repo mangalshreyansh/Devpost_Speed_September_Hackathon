@@ -1,0 +1,13 @@
+{
+ "text": "Well, if my teacher says you always have to borrow from the left column first, how else are you supposed to do it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

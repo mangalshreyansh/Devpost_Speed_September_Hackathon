@@ -1,0 +1,13 @@
+{
+ "text": "Bro, what are you even talking about? That is literally the exact formula our teacher gave us for finding the mean, so I don't get what your problem is.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

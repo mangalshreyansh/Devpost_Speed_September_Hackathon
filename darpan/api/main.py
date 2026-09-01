@@ -9,6 +9,7 @@ Run:  uvicorn api.main:app --reload --port 8000
 
 from __future__ import annotations
 
+import os
 import random
 import sys
 from pathlib import Path
@@ -32,9 +33,18 @@ app = FastAPI(
     version="0.1.0",
 )
 
+# Local dev plus whatever the deployed frontend turns out to be. Set
+# DARPAN_ALLOWED_ORIGINS to a comma-separated list in production rather than
+# opening this to "*", which would let any page on the internet drive the API.
+_origins = [o.strip() for o in os.environ.get(
+    "DARPAN_ALLOWED_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000",
+).split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )

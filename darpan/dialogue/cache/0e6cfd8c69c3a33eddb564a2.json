@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with it? I just did 92 divided by 10 to get 9.20 and said yes.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "defend6",
+   "confident"
+  ]
+ }
+}

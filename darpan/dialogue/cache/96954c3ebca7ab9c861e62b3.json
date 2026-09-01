@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher probably just does it a different way, but my way makes sense because borrowing from the left first always works out. What did your teacher actually get for the answer, anyway?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

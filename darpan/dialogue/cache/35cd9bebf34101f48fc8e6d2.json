@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why are you asking me for the right answer when I'm the one trying to figure out what you want me to do with the numbers at the front instead of adding them?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

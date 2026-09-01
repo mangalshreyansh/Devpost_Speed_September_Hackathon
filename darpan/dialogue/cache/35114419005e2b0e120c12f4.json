@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what do you mean I can't do it that way? I literally just added them all up and divided by how many numbers there were, isn't that literally how you find the mean?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "statistics.ignore_outliers_effect",
+   "04e922b7",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}
