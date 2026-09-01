@@ -10,7 +10,9 @@ to recover from a piece of student work.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import asdict, dataclass
+from fractions import Fraction
 from typing import Any, Optional
 
 from . import registry
@@ -66,6 +68,57 @@ class Trace:
 
 def _normalise(step: Any) -> str:
     return " ".join(str(step).split())
+
+
+_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def answers_equivalent(a: str, b: str) -> bool:
+    """
+    Do two answer strings denote the same value?
+
+    String inequality is not good enough, and getting this wrong is expensive.
+    A malrule that produces "2.0 x 10^3" against a correct "2 x 10^3" is not a
+    misconception anyone can see: it is the same number typeset differently.
+    Treating that as a divergence hands a student working that is actually
+    correct and asks them to find the error in it, which teaches nothing and
+    costs the diagnosis its credibility.
+
+    So: compare the whole string numerically where that is possible, and
+    otherwise compare structurally, by checking the non-numeric skeleton
+    matches and every numeric token is equal in value rather than in spelling.
+    """
+    a, b = _normalise(a), _normalise(b)
+    if a == b:
+        return True
+
+    for x, y in ((a, b), (b, a)):
+        try:
+            if Fraction(x.replace(" ", "")) == Fraction(y.replace(" ", "")):
+                return True
+        except (ValueError, ZeroDivisionError):
+            pass
+
+    # Structural comparison: "2 x 10^3" vs "2.0 x 10^3" share the skeleton
+    # "# x #^#" and the token values 2, 10, 3.
+    skeleton_a = _NUM.sub("#", a).lower()
+    skeleton_b = _NUM.sub("#", b).lower()
+    if skeleton_a != skeleton_b:
+        return False
+
+    tokens_a = _NUM.findall(a)
+    tokens_b = _NUM.findall(b)
+    if len(tokens_a) != len(tokens_b):
+        return False
+
+    for x, y in zip(tokens_a, tokens_b):
+        try:
+            if Fraction(x) != Fraction(y):
+                return False
+        except (ValueError, ZeroDivisionError):
+            if x != y:
+                return False
+    return True
 
 
 def _tidy(steps: list[str], problem_text: str) -> list[str]:
@@ -155,7 +208,7 @@ def build(malrule_id: str, seed: int, level: int = 5, template: Optional[str] = 
         malrule_steps=malrule_steps,
         correct_answer=correct_answer,
         malrule_answer=malrule_answer,
-        answers_differ=correct_answer.strip() != malrule_answer.strip(),
+        answers_differ=not answers_equivalent(correct_answer, malrule_answer),
         divergence_index=divergence_index(correct_steps, malrule_steps),
         seed=seed,
         template=template,
