@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, you gotta show me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "defend10",
+   "confident"
+  ]
+ }
+}

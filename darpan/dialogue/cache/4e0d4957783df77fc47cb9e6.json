@@ -1,0 +1,13 @@
+{
+ "text": "Well your teacher didn't explain how you're supposed to subtract them then, because $\\sqrt{9}$ minus $\\sqrt{1}$ has to go under the same root to get the distance between the towns.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk what you're on about, my working for 4x = 1x + 2x + 16 looks fine to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "defend14",
+   "confident"
+  ]
+ }
+}

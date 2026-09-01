@@ -1,0 +1,12 @@
+{
+ "text": "Idk what you mean, I got 3.0 and -2.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "defend9",
+   "confident"
+  ]
+ }
+}

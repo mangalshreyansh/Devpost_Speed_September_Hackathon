@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is that wrong? Scaling by 2 just means you add 2 to both sides, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

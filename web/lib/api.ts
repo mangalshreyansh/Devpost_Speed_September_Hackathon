@@ -131,6 +131,7 @@ export const api = {
     seed: number;
     answer: string;
     steps?: string[];
+    student_id?: string;
   }) =>
     call<Session>("/api/session", {
       method: "POST",

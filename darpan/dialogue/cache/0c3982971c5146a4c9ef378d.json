@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with it tbh, can you just show me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "defend3",
+   "confident"
+  ]
+ }
+}

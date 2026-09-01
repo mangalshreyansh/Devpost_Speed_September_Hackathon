@@ -39,11 +39,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-store = SessionStore(use_model=True)
-
 # The demo class. Every number in it is generated, and the API says so on every
 # response rather than letting a screenshot imply we have classroom data.
+# A real student who uses the app joins the same tracer, so their own bugs
+# appear in the teacher view alongside the generated ones.
 _tracer, _student_ids, _names = seed_demo_class(size=30)
+
+store = SessionStore(use_model=True, tracer=_tracer)
 
 
 # ---------------------------------------------------------------------------
@@ -68,7 +70,11 @@ class DiagnoseIn(BaseModel):
 
 
 class StartIn(DiagnoseIn):
-    pass
+    # Supplied by the browser and kept in localStorage. Deliberately not an
+    # account: the point is continuity of the misconception profile, and asking
+    # a 13-year-old to sign up before they can be told what they got wrong
+    # would lose most of them at the first screen.
+    student_id: str = "anon"
 
 
 class MessageIn(BaseModel):
@@ -185,7 +191,8 @@ def diagnose(body: DiagnoseIn) -> dict:
 
 @app.post("/api/session")
 def start_session(body: StartIn) -> dict:
-    session = store.start(body.malrule_id, body.seed, body.answer, body.steps)
+    session = store.start(body.malrule_id, body.seed, body.answer, body.steps,
+                          student_id=body.student_id)
     return session.to_dict()
 
 
@@ -272,4 +279,40 @@ def student(student_id: str) -> dict:
         "live_bugs": [enrich(s) for s in _tracer.live_bugs(student_id)],
         "repaired_bugs": [enrich(s) for s in _tracer.repaired_bugs(student_id)],
         "synthetic": True,
+    }
+
+
+@app.get("/api/me/{student_id}")
+def me(student_id: str) -> dict:
+    """
+    One learner's own misconception profile.
+
+    The student-facing mirror of the teacher view, and the reward layer we
+    settled on: repaired bugs do not disappear, they stay visible in teal as a
+    record of what you personally unpicked. That is a truer thing to show
+    someone than a streak counter, because it is cumulative, earned, and
+    survives you taking a week off.
+    """
+    def enrich(state) -> dict:
+        data = state.to_dict()
+        try:
+            spec = registry.get(state.bug_id)
+            data["name"] = spec.name
+            data["category"] = spec.display_category
+            data["description"] = spec.description
+        except KeyError:
+            data["name"] = state.bug_id
+            data["category"] = ""
+            data["description"] = ""
+        return data
+
+    live = [enrich(s) for s in _tracer.live_bugs(student_id)]
+    repaired = [enrich(s) for s in _tracer.repaired_bugs(student_id)]
+    return {
+        "student_id": student_id,
+        "name": _names.get(student_id, "you"),
+        "live_bugs": live,
+        "repaired_bugs": repaired,
+        "encounters": sum(b["encounters"] for b in live + repaired),
+        "is_new": not live and not repaired,
     }

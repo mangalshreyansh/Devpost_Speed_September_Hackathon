@@ -1,0 +1,13 @@
+{
+ "text": "Says who? $\\sqrt{9}$ is 3 and $\\sqrt{1}$ is 1, so $3 - 1$ is 2, which is totally different from $\\sqrt{8}$, so obviously you have to combine them under the root first or it doesn't work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

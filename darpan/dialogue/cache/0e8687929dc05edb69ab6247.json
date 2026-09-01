@@ -1,0 +1,13 @@
+{
+ "text": "Why can't you just add the two parts together? I broke it down into 34 times 9 and 34 times 5 like we're supposed to, so adding them should work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

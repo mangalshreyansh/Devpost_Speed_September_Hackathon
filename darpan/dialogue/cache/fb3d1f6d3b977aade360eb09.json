@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, I just did 10 + 13 = 23 and then 20 - 23 = -3.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "defend6",
+   "confident"
+  ]
+ }
+}

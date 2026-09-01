@@ -1,0 +1,13 @@
+{
+ "text": "What do you mean? 9 plus 2 is 11, so what's wrong with that step?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

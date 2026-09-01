@@ -1,0 +1,13 @@
+{
+ "text": "Probably something about the actual coordinates having negative signs, but that still doesn't make sense if we're trying to find the middle of two spots on a map.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "graphing.ignore_coordinate_signs",
+   "d5d62a8f",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

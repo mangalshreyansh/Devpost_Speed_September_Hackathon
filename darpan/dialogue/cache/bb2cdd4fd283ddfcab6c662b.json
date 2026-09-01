@@ -1,0 +1,13 @@
+{
+ "text": "My absolute values are right, |-4| is 4 and |-7| is 7, so what's wrong with looking at that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

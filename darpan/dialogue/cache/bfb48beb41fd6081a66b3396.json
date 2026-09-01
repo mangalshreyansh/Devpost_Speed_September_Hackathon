@@ -1,0 +1,12 @@
+{
+ "text": "I don't really get what's wrong with it, can you just show me?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "defend10",
+   "confident"
+  ]
+ }
+}

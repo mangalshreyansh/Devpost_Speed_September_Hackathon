@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with it? It just says 6 + 2 = 8 and 9 + 2 = 11.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "defend11",
+   "confident"
+  ]
+ }
+}

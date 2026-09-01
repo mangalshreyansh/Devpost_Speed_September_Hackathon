@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write that addition and subtraction go left to right, but I still don't get why the A is before the S in PEMDAS if you don't have to do it first.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "Idk what you mean, I just did 6 + 2 to get 8 and 9 + 2 to get 11.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "defend6",
+   "confident"
+  ]
+ }
+}

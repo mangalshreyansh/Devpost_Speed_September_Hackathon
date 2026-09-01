@@ -1,0 +1,12 @@
+{
+ "text": "Idk what you mean, 1.1 + 1.9 = 3.0 makes sense to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "scientific_notation.add_coefficients_when_multiplying",
+   "8709087b",
+   "defend0",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "It's negative 3, like I just said. If you follow PEMDAS and add first, that's literally the only way it works.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

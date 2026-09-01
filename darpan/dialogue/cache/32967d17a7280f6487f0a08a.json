@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I am literally Arjun, I'm just trying to figure out this math homework where you count three spots past the decimal point. If you actually know a different way to do it instead of acting weird, just tell me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

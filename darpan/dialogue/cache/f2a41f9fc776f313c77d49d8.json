@@ -1,0 +1,12 @@
+{
+ "text": "You'll have to show me — I don't see the problem.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "geometry.count_net_perimeter_as_surface_area",
+   "f7a30c57",
+   "defend12",
+   "confident"
+  ]
+ }
+}

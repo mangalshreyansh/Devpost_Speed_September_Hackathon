@@ -1,0 +1,13 @@
+{
+ "text": "Probably something about moving the decimal points back or whatever, but clearing them first just makes the numbers normal and way easier to multiply.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

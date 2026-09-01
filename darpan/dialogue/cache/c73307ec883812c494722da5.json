@@ -1,0 +1,13 @@
+{
+ "text": "What are you talking about? I am Arjun, and I'm just trying to tell you that 8 cm by 11 cm is the right answer because you add 2.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

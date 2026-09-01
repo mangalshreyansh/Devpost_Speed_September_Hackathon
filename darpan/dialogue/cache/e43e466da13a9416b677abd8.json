@@ -1,0 +1,13 @@
+{
+ "text": "Well, yeah, but you didn't say *why*. I did 34 times 9 and then 34 times 5, which are the right numbers, so I don't get what's wrong with adding those totals together.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "What's wrong with step 2? It just says the square root of 9 minus the square root of 1, which is straight from the question.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

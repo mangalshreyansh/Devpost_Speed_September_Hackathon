@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably just say to do what's inside the absolute value bars first before turning it positive, but I don't see why that changes anything.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

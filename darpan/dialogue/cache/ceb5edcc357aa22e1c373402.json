@@ -1,0 +1,13 @@
+{
+ "text": "Why can't you? Adding 2 makes it bigger, so isn't that what scaling by 2 means?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

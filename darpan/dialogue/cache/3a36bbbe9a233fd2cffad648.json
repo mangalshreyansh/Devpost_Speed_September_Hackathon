@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write something about place value, but 34 times 5 is literally 170, so I still don't get what's wrong with adding it to 306.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

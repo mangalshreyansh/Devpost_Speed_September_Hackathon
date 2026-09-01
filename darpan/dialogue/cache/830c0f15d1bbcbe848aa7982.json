@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher must be teaching it wrong because PEMDAS spells out the order right there. Addition comes before subtraction, so I don't see how doing 10 plus 13 first could be wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

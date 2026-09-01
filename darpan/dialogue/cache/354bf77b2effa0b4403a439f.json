@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is that wrong? I just added the two 10% decreases together to get a 20% total decrease, and then took 20% of 50 to get 40.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I've literally told you like three times already, it's 476. If you're just going to keep asking for the same number without telling me what's actually wrong with my math, stop talking to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "That doesn't really explain anything. If I break up 59 into 9 and 5, and multiply 34 by both of them, adding the two parts back together is literally how addition works.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

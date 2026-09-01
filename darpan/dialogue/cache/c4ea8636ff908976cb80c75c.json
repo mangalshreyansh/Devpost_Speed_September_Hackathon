@@ -1,0 +1,13 @@
+{
+ "text": "Check my working where? I already showed that doing them separately gives 2, but the distance from the city center is $\\sqrt{9}$ and $\\sqrt{1}$, so you have to subtract them together.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

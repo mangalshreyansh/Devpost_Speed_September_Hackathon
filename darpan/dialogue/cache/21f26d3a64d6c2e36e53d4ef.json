@@ -1,0 +1,13 @@
+{
+ "text": "Why can't I? The question asked for three places, and I counted three spots after the decimal point, so I don't get what rule I'm breaking.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

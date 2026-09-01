@@ -1,0 +1,12 @@
+{
+ "text": "idk, what's wrong with it? looks totally fine to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "defend12",
+   "confident"
+  ]
+ }
+}

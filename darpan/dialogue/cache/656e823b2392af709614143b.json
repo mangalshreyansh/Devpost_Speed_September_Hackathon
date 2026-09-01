@@ -1,0 +1,13 @@
+{
+ "text": "I've told you like five times already, it's 8 cm by 11 cm because you just add 2 to the 6 and the 9.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

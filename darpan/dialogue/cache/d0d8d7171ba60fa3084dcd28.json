@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write the steps out like I did, since you have to add 2 to make the sides bigger.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

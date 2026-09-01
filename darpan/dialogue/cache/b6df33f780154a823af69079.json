@@ -1,0 +1,12 @@
+{
+ "text": "idk what you mean, I got -3 and that makes sense to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "defend10",
+   "confident"
+  ]
+ }
+}

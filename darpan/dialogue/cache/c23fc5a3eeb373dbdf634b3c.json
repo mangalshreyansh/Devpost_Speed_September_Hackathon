@@ -1,0 +1,12 @@
+{
+ "text": "i don't get it, what's wrong with it? looks totally fine to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "defend1",
+   "confident"
+  ]
+ }
+}

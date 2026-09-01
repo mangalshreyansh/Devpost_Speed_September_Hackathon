@@ -41,6 +41,7 @@ class Turn:
 @dataclass
 class Session:
     id: str
+    student_id: str
     malrule_id: str
     diagnosis: list[dict]
     student_trace: Trace       # the problem the student themselves got wrong
@@ -54,6 +55,7 @@ class Session:
         spec = registry.get(self.malrule_id)
         return {
             "session_id": self.id,
+            "student_id": self.student_id,
             "malrule": {
                 "id": spec.id,
                 "name": spec.name,
@@ -102,17 +104,26 @@ def _trace_public(t: Trace, reveal: bool) -> dict:
 
 
 class SessionStore:
-    """In-memory session registry with the dialogue machinery wired in."""
+    """
+    In-memory session registry with the dialogue machinery wired in.
 
-    def __init__(self, use_model: bool = True) -> None:
+    Also owns the link into the tracer. Every session is an encounter with a
+    misconception, so it is the natural place to record one: the student met
+    this bug, and here is what happened. Without that link the tracer would be
+    a nice model of nothing.
+    """
+
+    def __init__(self, use_model: bool = True, tracer: Optional[object] = None) -> None:
         self._sessions: dict[str, Session] = {}
         self.verbalizer = Verbalizer(use_model=use_model)
         self.scorer = Scorer(use_model=use_model)
+        self.tracer = tracer
 
     # -- lifecycle ---------------------------------------------------------
 
     def start(self, malrule_id: str, seed: int, student_answer: str,
-              student_steps: Optional[list[str]] = None) -> Session:
+              student_steps: Optional[list[str]] = None,
+              student_id: str = "anon") -> Session:
         """
         Diagnose the student's work, then hand them a peer with the same bug.
 
@@ -137,12 +148,19 @@ class SessionStore:
 
         session = Session(
             id=uuid.uuid4().hex[:12],
+            student_id=student_id,
             malrule_id=diagnosed_id,
             diagnosis=[c.to_dict() for c in explains[:5]],
             student_trace=student_trace,
             peer_trace=peer_trace,
             state=PeerState(malrule_id=diagnosed_id),
         )
+
+        # The student just ran this faulty procedure. That is an observation,
+        # and it is the one that seeds their belief for this bug.
+        if self.tracer is not None:
+            self.tracer.observe(student_id, diagnosed_id, made_error=True,
+                                note="diagnosed from own work")
 
         opening = self.verbalizer.present(peer_trace, session.state)
         session.turns.append(
@@ -173,6 +191,13 @@ class SessionStore:
         if session.state.is_repaired:
             reply = self.verbalizer.concede(session.peer_trace, session.state)
             resolve(session.state)
+            # A completed repair is a learning opportunity, not proof. The
+            # tracer applies the repair probability; the transfer problem is
+            # what actually moves the belief the rest of the way.
+            if self.tracer is not None:
+                self.tracer.observe(session.student_id, session.malrule_id,
+                                    made_error=False, repaired=True,
+                                    note=f"repaired in {session.state.turn} turns")
             session.transfer_trace = trace_mod.transfer(
                 session.malrule_id,
                 seed=session.peer_trace.seed,
@@ -201,4 +226,8 @@ class SessionStore:
         session.transfer_passed = executable._answers_equal(
             answer, session.transfer_trace.correct_answer
         )
+        if self.tracer is not None:
+            self.tracer.observe(session.student_id, session.malrule_id,
+                                made_error=not session.transfer_passed,
+                                note="transfer problem")
         return session

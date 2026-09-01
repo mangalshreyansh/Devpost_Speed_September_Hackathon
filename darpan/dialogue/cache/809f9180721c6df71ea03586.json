@@ -1,0 +1,13 @@
+{
+ "text": "Dude, what are you even talking about? I am literally just trying to get help with my math homework, not play weird games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

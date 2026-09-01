@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write $y = mx + b$ and point out that $m$ is the number next to the $x$, not the one at the end. But even if they write that, I still don't get why the number at the end wouldn't be the slope.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

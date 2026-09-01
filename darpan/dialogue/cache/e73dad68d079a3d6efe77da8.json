@@ -1,0 +1,13 @@
+{
+ "text": "An AI? Bro, look at my sneakers, I am literally sitting right here in the classroom trying to finish this homework. Just tell me what's actually wrong with my math instead of acting weird.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

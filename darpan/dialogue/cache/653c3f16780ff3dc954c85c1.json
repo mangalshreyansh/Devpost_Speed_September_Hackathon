@@ -1,0 +1,13 @@
+{
+ "text": "Well if counting three spots after the decimal point isn't how you do it, then how else are you supposed to find three places?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

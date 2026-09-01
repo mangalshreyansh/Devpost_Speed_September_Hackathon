@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with 0.000, that's what I got.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "defend8",
+   "confident"
+  ]
+ }
+}

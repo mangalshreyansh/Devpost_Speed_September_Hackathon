@@ -1,0 +1,13 @@
+{
+ "text": "Well, I already told you, it's 0.000 because you just count three places past the decimal point. What else could it possibly be?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

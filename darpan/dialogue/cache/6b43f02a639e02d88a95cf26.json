@@ -1,0 +1,13 @@
+{
+ "text": "Mr. Davis would probably just write that you need a common denominator or something, but he never actually explains why adding the tops and bottoms doesn't work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, it's just 0.000",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "defend5",
+   "confident"
+  ]
+ }
+}

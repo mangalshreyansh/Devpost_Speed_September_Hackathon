@@ -1,0 +1,13 @@
+{
+ "text": "It's -7, like I've been saying this whole time because 7 is bigger than 4. I literally just wrote it out step by step.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Well, if the letters spell out addition first, then how am I supposed to just ignore that and subtract first?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

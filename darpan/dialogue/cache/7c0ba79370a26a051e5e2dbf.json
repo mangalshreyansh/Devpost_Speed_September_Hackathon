@@ -1,0 +1,13 @@
+{
+ "text": "I literally already said it's 40.0, because a 10 percent drop and another 10 percent drop makes a 20 percent drop total, and 20 percent of 50 is 10.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

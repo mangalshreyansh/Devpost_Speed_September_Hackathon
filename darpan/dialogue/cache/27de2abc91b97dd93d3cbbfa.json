@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's actually wrong with it? I just did 5 x 4 = 20, write 2 and 3 x 5 = 15, write 1 and 5 x 7 = 35, write 3 to get 312, so it looks totally fine to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "defend13",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Well, if you're scaling something up by 2, you just add 2 to the length and width, right? How else would you make it bigger?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

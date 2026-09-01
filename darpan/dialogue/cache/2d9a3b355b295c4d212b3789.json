@@ -1,0 +1,13 @@
+{
+ "text": "Probably something about a number line, but everyone knows the absolute value rule is way faster anyway.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

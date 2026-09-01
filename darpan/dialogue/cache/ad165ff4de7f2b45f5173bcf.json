@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why can't I? A 10% drop and another 10% drop is a 20% drop overall, so taking 20% off 50 just makes sense.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

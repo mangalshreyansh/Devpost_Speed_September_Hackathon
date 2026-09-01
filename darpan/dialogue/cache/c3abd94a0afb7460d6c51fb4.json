@@ -1,0 +1,13 @@
+{
+ "text": "I did check it, 6 plus 2 is 8 and 9 plus 2 is 11, so it makes total sense to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

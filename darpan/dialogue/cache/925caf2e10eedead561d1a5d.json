@@ -1,0 +1,12 @@
+{
+ "text": "Idk, what's wrong with it? 306 + 170 makes 476, so it looks fine to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "defend13",
+   "confident"
+  ]
+ }
+}

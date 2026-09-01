@@ -1,0 +1,12 @@
+{
+ "text": "Wdym? I just did √9 - √1 = √(9-1) which is √8, so 2.83 km makes total sense.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "defend1",
+   "confident"
+  ]
+ }
+}

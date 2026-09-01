@@ -1,0 +1,13 @@
+{
+ "text": "Well, did your teacher actually explain why adding them together doesn't work, or just say it's wrong? Because taking 10 percent and then another 10 percent is literally a 20 percent drop overall, so I don't get why my math wouldn't work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

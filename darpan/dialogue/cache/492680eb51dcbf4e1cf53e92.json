@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is that wrong? I just subtracted the distance of Town B from Town A, and 9 minus 1 is 8, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

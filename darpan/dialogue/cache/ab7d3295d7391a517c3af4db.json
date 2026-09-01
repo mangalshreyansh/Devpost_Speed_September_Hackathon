@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I literally just told you it's 0.000 because I counted three spots past the decimal point, so why do you keep asking me for a different answer?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "rounding.decimal_places_same_as_sig_figs",
+   "1b3db0c0",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

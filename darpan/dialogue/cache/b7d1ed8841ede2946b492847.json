@@ -1,0 +1,13 @@
+{
+ "text": "Well your teacher must be wrong then, because my steps make total sense. Besides, -7 is further away from zero so it has to be the bigger negative.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

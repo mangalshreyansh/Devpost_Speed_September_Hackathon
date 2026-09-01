@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher probably has a different way of doing it, but adding 2 to both sides makes the rectangle bigger, so I don't see why my way is wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

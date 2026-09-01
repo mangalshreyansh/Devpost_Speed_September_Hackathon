@@ -1,0 +1,13 @@
+{
+ "text": "My teacher would probably write \"show your steps\" or something, but I literally wrote down every single step I took.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

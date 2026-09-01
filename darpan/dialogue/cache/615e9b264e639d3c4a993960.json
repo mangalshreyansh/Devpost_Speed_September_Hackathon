@@ -1,0 +1,12 @@
+{
+ "text": "I don't get it, what's wrong with 476?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "multiplication_division.alignment_error_in_multi_digit",
+   "8ca26967",
+   "defend10",
+   "confident"
+  ]
+ }
+}

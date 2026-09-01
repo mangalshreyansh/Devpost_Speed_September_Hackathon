@@ -1,0 +1,13 @@
+{
+ "text": "Probably something annoying like \"find 10% of 50 first, subtract it, and then do 10% of the new number.\" But that's literally the exact same thing as just taking 20% off at the start, so I don't get why it would be different.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "percentages.add_percentages_directly",
+   "c10fa059",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

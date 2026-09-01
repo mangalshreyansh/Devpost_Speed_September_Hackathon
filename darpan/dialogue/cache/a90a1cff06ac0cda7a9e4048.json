@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write that you just multiply each digit of the bottom number by all the digits of the top number, not just straight down. But honestly, that sounds way more confusing than just doing the columns.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

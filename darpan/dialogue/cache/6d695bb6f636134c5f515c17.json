@@ -1,0 +1,13 @@
+{
+ "text": "Why not? That's literally the rule for when you're comparing numbers with different signs to see which one's bigger.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

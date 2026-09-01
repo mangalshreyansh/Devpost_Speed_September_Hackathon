@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what's wrong with step 2? I just took the 20 and subtracted the 23 I got from adding 10 and 13 together.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, but if $\\sqrt{9} - \\sqrt{1}$ is $2$ and $\\sqrt{8}$ is $2.83$, how do you even find the distance between them if you don't subtract them as a single root?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "radicals.add_under_common_root",
+   "c27d795c",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "A maths teacher would probably write a green checkmark next to my first step because taking out the GCF is literally the exact rule Mr. Davis gave us in class.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

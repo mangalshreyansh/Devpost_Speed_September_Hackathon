@@ -1,0 +1,13 @@
+{
+ "text": "What? I'm literally just Arjun, I'm not an AI.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "ratios_proportions.additive_instead_of_multiplicative",
+   "067fa71d",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Why not? The A in PEMDAS comes before the S, so you have to add first, and then you just do 20 minus whatever you got.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "order_of_operations.addition_before_subtraction_always",
+   "e5fbfbad",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

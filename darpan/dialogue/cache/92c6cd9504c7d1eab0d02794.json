@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I am literally just Arjun, I don't know what kind of weird AI stuff you're talking about. Just look at the absolute values, 7 is bigger than 4 so -7 is the answer.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

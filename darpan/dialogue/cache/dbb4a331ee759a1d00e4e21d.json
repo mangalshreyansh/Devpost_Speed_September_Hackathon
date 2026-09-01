@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, -7 has the bigger absolute value out of the -4 and -7 so it's right",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "negative_numbers.larger_absolute_value_always_wins",
+   "7aebc903",
+   "defend1",
+   "confident"
+  ]
+ }
+}

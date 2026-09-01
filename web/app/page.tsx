@@ -12,6 +12,7 @@ import { Diagnosis, NoDiagnosis } from "@/components/Diagnosis";
 import { Repair } from "@/components/Repair";
 import { Solve } from "@/components/Solve";
 import { Transfer } from "@/components/Transfer";
+import { studentId } from "@/lib/student";
 
 type Phase = "loading" | "solve" | "diagnosis" | "clear" | "repair" | "error";
 
@@ -108,6 +109,7 @@ export default function Home() {
         seed: problem.seed,
         answer: studentAnswer,
         steps: studentSteps.length ? studentSteps : undefined,
+        student_id: studentId(),
       });
       setSession(s);
       setPhase("repair");
@@ -223,9 +225,17 @@ function Header() {
             दर्पण &middot; mirror
           </span>
         </div>
-        <span className="font-display text-[0.72rem] text-muted">
-          the AI that refuses to know the answer
-        </span>
+        <div className="flex items-center gap-5">
+          <span className="hidden font-display text-[0.72rem] text-muted md:inline">
+            the AI that refuses to know the answer
+          </span>
+          <a
+            href="/progress"
+            className="font-display text-[0.72rem] text-muted transition-colors hover:text-accent-ink"
+          >
+            your rules
+          </a>
+        </div>
       </div>
     </header>
   );
