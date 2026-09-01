@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BELIEF_LABEL, BELIEF_PROGRESS, type Session } from "@/lib/api";
 import { Trace } from "./Trace";
+import { Transfer } from "./Transfer";
 
 /*
   The repair room.
@@ -48,6 +49,7 @@ type Props = {
   challengedIndex: number | null;
   sending: boolean;
   onNext: () => void;
+  onTransfer: (answer: string) => void;
 };
 
 export function Repair({
@@ -57,6 +59,7 @@ export function Repair({
   challengedIndex,
   sending,
   onNext,
+  onTransfer,
 }: Props) {
   const [draft, setDraft] = useState("");
   const [revealed, setRevealed] = useState(false);
@@ -183,13 +186,15 @@ export function Repair({
                 You unpicked it yourself, without being told the answer. That is
                 the same rule that was in your own working.
               </p>
-              <button
-                type="button"
-                onClick={onNext}
-                className="mt-4 rounded-lg bg-correct px-5 py-2.5 font-display text-[0.85rem] font-semibold text-white transition-all hover:brightness-110"
-              >
-                next question
-              </button>
+              {!session.transfer && (
+                <button
+                  type="button"
+                  onClick={onNext}
+                  className="mt-4 rounded-lg bg-correct px-5 py-2.5 font-display text-[0.85rem] font-semibold text-white transition-all hover:brightness-110"
+                >
+                  next question
+                </button>
+              )}
             </div>
           ) : (
             <div className="border-t border-rule p-3">

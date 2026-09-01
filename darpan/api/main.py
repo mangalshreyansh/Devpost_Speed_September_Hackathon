@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 
 from diagnosis import executable
 from engine import registry, trace as trace_mod
+from tracer import seed_demo_class, summarise
 
 from .session import SessionStore
 
@@ -39,6 +40,10 @@ app.add_middleware(
 )
 
 store = SessionStore(use_model=True)
+
+# The demo class. Every number in it is generated, and the API says so on every
+# response rather than letting a screenshot imply we have classroom data.
+_tracer, _student_ids, _names = seed_demo_class(size=30)
 
 
 # ---------------------------------------------------------------------------
@@ -206,3 +211,65 @@ def submit_transfer(session_id: str, body: TransferIn) -> dict:
     if store.get(session_id) is None:
         raise HTTPException(404, "session not found")
     return store.submit_transfer(session_id, body.answer).to_dict()
+
+
+# ---------------------------------------------------------------------------
+# teacher view
+# ---------------------------------------------------------------------------
+
+@app.get("/api/cohort")
+def cohort(threshold: float = 0.5) -> dict:
+    """
+    What a class is collectively getting wrong.
+
+    The same per-student beliefs the tracer already holds, grouped the other
+    way. A mastery model cannot produce this screen: it can say nine students
+    are below threshold, but not which faulty procedure they are running, and
+    that is the only part a teacher can plan a lesson around.
+    """
+    summary = summarise(_tracer, _student_ids, _names, threshold=threshold)
+    payload = summary.to_dict()
+
+    # Attach the research metadata so a cluster is actionable rather than a
+    # bare identifier.
+    for cluster in payload["clusters"]:
+        try:
+            spec = registry.get(cluster["bug_id"])
+            cluster["name"] = spec.name
+            cluster["category"] = spec.display_category
+            cluster["description"] = spec.description
+        except KeyError:
+            cluster["name"] = cluster["bug_id"]
+            cluster["category"] = ""
+            cluster["description"] = ""
+
+    payload["synthetic"] = True
+    payload["note"] = "Generated class. Not real student data."
+    return payload
+
+
+@app.get("/api/student/{student_id}")
+def student(student_id: str) -> dict:
+    """One student's misconception profile, with decay curves."""
+    profile = _tracer.profile(student_id)
+    if not profile:
+        raise HTTPException(404, "no such student in the demo class")
+
+    def enrich(state) -> dict:
+        data = state.to_dict()
+        try:
+            spec = registry.get(state.bug_id)
+            data["name"] = spec.name
+            data["category"] = spec.display_category
+        except KeyError:
+            data["name"] = state.bug_id
+            data["category"] = ""
+        return data
+
+    return {
+        "student_id": student_id,
+        "name": _names.get(student_id, student_id),
+        "live_bugs": [enrich(s) for s in _tracer.live_bugs(student_id)],
+        "repaired_bugs": [enrich(s) for s in _tracer.repaired_bugs(student_id)],
+        "synthetic": True,
+    }

@@ -11,6 +11,7 @@ import {
 import { Diagnosis, NoDiagnosis } from "@/components/Diagnosis";
 import { Repair } from "@/components/Repair";
 import { Solve } from "@/components/Solve";
+import { Transfer } from "@/components/Transfer";
 
 type Phase = "loading" | "solve" | "diagnosis" | "clear" | "repair" | "error";
 
@@ -118,6 +119,18 @@ export default function Home() {
     }
   };
 
+  const transfer = async (answer: string) => {
+    if (!session) return;
+    setBusy(true);
+    try {
+      setSession(await api.submitTransfer(session.session_id, answer));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "could not check that");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const send = async (text: string) => {
     if (!session) return;
     setBusy(true);
@@ -176,7 +189,20 @@ export default function Home() {
             challengedIndex={challenged}
             sending={busy}
             onNext={() => void loadProblem()}
+            onTransfer={(a) => void transfer(a)}
           />
+        )}
+
+        {phase === "repair" && session?.transfer && (
+          <div className="mx-auto w-full max-w-6xl">
+            <Transfer
+              problem={session.transfer.problem}
+              passed={session.transfer.passed}
+              onSubmit={(a) => void transfer(a)}
+              onNext={() => void loadProblem()}
+              busy={busy}
+            />
+          </div>
         )}
       </main>
 
