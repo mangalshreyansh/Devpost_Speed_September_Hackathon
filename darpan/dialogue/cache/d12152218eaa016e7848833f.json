@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with it, you'll have to show me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "defend12",
+   "confident"
+  ]
+ }
+}

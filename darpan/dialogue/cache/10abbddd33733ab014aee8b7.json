@@ -1,0 +1,13 @@
+{
+ "text": "Mr. Davis would probably just tell me to check my borrowing again, but my steps literally make sense to me. If you're not gonna help me figure out what's wrong with them, just stop asking.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

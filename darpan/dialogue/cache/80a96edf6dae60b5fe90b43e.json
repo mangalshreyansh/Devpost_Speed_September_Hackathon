@@ -1,0 +1,12 @@
+{
+ "text": "Wait, where though? I checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "defend3",
+   "confident"
+  ]
+ }
+}

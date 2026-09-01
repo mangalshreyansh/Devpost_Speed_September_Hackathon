@@ -1,0 +1,13 @@
+{
+ "text": "Look, if you already know it, just tell me what you're doing with the $(1 + 1)$ part instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

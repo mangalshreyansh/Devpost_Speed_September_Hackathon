@@ -1,0 +1,12 @@
+{
+ "text": "wait, what's wrong with it? i got 1 and 6 and it works out to 7 and 6.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.sign_errors_in_factoring",
+   "3bfe0c8c",
+   "defend13",
+   "confident"
+  ]
+ }
+}

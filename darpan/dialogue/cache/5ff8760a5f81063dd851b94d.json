@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but what did your teacher say the answer actually is, and how did they get it without changing the negative to a positive?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

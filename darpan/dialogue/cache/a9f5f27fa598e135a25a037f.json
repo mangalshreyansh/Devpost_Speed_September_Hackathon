@@ -1,0 +1,13 @@
+{
+ "text": "Probably something annoying like \"no solution\" or just write a big red question mark, but I still don't get how an absolute value equation can just not have an answer when you're supposed to make things positive.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk man looks fine to me, what's 2 got to do with it",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "defend2",
+   "confident"
+  ]
+ }
+}

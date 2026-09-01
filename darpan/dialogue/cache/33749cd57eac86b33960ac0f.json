@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just turned the negative seven on the other side into a positive seven like we're supposed to do with absolute value, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

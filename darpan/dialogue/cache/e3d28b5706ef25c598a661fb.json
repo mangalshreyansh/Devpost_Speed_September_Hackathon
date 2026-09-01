@@ -1,0 +1,13 @@
+{
+ "text": "Bro, you keep saying \"that isn't how it works\" without actually telling me what's wrong with doing 5 plus 4. If you have a different way, just explain it instead of acting like I'm making up basic math.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.carry_adds_to_same_column",
+   "9868b6c4",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

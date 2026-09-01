@@ -1,0 +1,13 @@
+{
+ "text": "What are you talking about? I'm literally just Arjun, I'm in seventh grade, and I'm trying to figure out this fraction problem for homework.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

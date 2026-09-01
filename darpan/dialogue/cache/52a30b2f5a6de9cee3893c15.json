@@ -1,0 +1,12 @@
+{
+ "text": "Idk what's wrong, x minus 1 equals 0 so x equals minus 1.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "defend14",
+   "confident"
+  ]
+ }
+}

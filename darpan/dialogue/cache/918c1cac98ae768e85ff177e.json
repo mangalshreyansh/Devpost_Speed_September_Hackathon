@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what do you mean? If moving it across the equals sign doesn't make it negative, then how are we supposed to do it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

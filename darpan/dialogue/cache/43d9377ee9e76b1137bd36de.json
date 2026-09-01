@@ -1,0 +1,13 @@
+{
+ "text": "Well, how else are you supposed to compare them if you don't look at which one has more digits? 0.115 clearly has more numbers after the decimal point than 0.31, so it has to be longer.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Check my working where? I literally just added the tops to get 3 and added the bottoms 8, 2, and 3 to get 13 for the common denominator, so I still don't see what's actually wrong with it.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, you want me to guess a different number just because? If my way of splitting the exponent isn't right, you still haven't told me what you actually do with the $(1 + 1)$ first.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

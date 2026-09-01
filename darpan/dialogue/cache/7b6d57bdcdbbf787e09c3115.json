@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, it's just 2",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "defend7",
+   "confident"
+  ]
+ }
+}

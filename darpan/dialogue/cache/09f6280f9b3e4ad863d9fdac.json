@@ -1,0 +1,12 @@
+{
+ "text": "Wait, where though? I checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "defend10",
+   "confident"
+  ]
+ }
+}

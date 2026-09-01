@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I did 5 plus 4 for the ones, 3 plus 5 for the tens, and 5 plus 7 is 12, so 2 plus 1 is 3.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.carry_adds_to_same_column",
+   "9868b6c4",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

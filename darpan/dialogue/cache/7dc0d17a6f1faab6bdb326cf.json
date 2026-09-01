@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I am looking at step 2 and it's totally fine, I just moved the 1 over and changed the minus to a minus just like we learned. What else am I supposed to do with it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

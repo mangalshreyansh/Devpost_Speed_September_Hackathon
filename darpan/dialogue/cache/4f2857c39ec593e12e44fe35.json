@@ -1,0 +1,12 @@
+{
+ "text": "Wait, where though? I checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "defend9",
+   "confident"
+  ]
+ }
+}

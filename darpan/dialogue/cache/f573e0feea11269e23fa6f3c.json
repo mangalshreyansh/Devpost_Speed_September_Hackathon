@@ -1,0 +1,13 @@
+{
+ "text": "You keep saying it doesn't work, but can you actually explain *why*? I literally just borrowed across like my teacher showed us.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

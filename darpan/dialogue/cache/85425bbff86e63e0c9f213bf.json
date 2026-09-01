@@ -1,0 +1,12 @@
+{
+ "text": "Idk man, which bit is wrong? It looks fine to me, I just went from x - 1 = 0 to x = 0 - 1 and got -1.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "defend7",
+   "confident"
+  ]
+ }
+}

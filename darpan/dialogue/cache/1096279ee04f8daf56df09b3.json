@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, 389 looks totally fine to me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_addition.carry_adds_to_same_column",
+   "9868b6c4",
+   "defend9",
+   "confident"
+  ]
+ }
+}

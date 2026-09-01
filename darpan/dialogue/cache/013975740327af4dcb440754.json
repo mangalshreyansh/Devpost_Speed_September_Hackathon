@@ -1,0 +1,13 @@
+{
+ "text": "Wait, how is it wrong? I just moved the 1 over to the other side and changed the minus to a minus, so it's zero minus one, which is just negative one.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

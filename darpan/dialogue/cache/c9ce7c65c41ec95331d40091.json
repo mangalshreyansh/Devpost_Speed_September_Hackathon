@@ -1,0 +1,13 @@
+{
+ "text": "Wait, so are you saying $x$ equals positive one then? Because if moving the minus one over makes it a positive, that's what I'm getting.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

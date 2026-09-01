@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's actually wrong with it? I just did x - 1 = 0 and got x = -1, looks totally fine to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "defend13",
+   "confident"
+  ]
+ }
+}

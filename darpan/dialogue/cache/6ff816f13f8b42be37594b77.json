@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I literally just told you it's 3/13, but if you're not gonna tell me what your teacher got, I'm just gonna leave it as that.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

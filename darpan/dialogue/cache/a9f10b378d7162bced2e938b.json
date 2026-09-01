@@ -1,0 +1,13 @@
+{
+ "text": "Wait, are you seriously asking me for the answer when I already told you it's $x = -5.67$? What did you get instead?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

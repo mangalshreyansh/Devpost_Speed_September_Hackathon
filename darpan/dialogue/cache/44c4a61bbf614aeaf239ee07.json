@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but your teacher saying a different number doesn't really explain what I did wrong with my borrowing. Can you actually tell me which part of my steps doesn't make sense?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Well, I literally just told you, it's 3/13 because you add the tops and add the bottoms to make the common denominator. What do you think it is then?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

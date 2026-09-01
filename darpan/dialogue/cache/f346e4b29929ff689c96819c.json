@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I lined them up right and borrowed properly from the zeros, so 1010 minus 162 definitely gives 948.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

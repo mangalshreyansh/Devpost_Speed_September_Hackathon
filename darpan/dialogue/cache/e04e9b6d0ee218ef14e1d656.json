@@ -1,0 +1,13 @@
+{
+ "text": "Bro, if you already know the answer then why are you even asking me? Just tell me what $f$ is supposed to mean if it's not a variable we're multiplying by.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "functions.function_notation_is_multiplication",
+   "aaa44a23",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

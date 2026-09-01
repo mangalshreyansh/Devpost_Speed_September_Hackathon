@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher probably just does it a different way, but my brother's way makes sense because adding the bottoms together gives you a new common denominator. How is your teacher even getting a different answer without adding them?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

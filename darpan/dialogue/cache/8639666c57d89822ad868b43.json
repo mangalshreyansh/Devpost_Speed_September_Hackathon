@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with (x + 1)(x + 6) since p × q = 6 and p + q = 7.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.sign_errors_in_factoring",
+   "3bfe0c8c",
+   "defend5",
+   "confident"
+  ]
+ }
+}

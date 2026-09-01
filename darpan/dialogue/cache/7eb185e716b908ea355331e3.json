@@ -1,0 +1,13 @@
+{
+ "text": "I got 948, like I've been saying this whole time. If you actually know how to do it, just tell me what's wrong with my steps instead of testing me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

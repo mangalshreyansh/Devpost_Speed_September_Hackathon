@@ -1,0 +1,13 @@
+{
+ "text": "Nah, it's right because 0.115 has three decimal places while 0.31 only has two, so 0.115 is bigger.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

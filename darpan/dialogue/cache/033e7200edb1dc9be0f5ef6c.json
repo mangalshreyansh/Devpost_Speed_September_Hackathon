@@ -1,0 +1,13 @@
+{
+ "text": "My teacher would probably write a checkmark next to it because she's the one who taught us to always borrow from the left column first. What would your teacher even write on it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

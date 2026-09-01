@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I already said my answer is 948, are you even reading what I'm typing? Just tell me what's actually wrong with my steps instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

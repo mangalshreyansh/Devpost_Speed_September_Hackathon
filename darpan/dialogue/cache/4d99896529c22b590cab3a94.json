@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just did $1^2 + 1^2$, and then $1 + 1$ equals $2$.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

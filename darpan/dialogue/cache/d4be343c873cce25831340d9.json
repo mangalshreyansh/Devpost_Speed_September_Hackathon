@@ -1,0 +1,13 @@
+{
+ "text": "That doesn't really explain anything though, how else are you supposed to deal with the exponent outside the parentheses if you can't give it to both numbers inside?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

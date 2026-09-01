@@ -1,0 +1,13 @@
+{
+ "text": "Bro, just saying \"it's wrong\" doesn't help me see what I messed up. I borrowed a ten for the first column, turned the zero into a ten for the second column, and just went down the line.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, I got |-3x + -10| = -7 and just solved for x = -5.67",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "defend11",
+   "confident"
+  ]
+ }
+}

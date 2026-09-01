@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I already told you I think it's positive one because the sign flips when you move it over, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Step 2 is just 10 minus 2, which is 8, so what's wrong with that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

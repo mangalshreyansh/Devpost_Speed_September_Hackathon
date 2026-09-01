@@ -1,0 +1,13 @@
+{
+ "text": "Wait, your teacher said a different answer? But if $x - 1 = 0$, what else could it possibly be besides negative one?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

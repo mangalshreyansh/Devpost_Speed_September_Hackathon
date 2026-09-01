@@ -1,0 +1,13 @@
+{
+ "text": "Bro, what are you talking about? I'm literally just Arjun, sitting right here trying to do my math homework.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

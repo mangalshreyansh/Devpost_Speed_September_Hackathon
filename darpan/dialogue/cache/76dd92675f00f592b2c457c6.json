@@ -1,0 +1,13 @@
+{
+ "text": "Why can't I? I borrowed from the tens column and did 10 minus 2, so it makes total sense to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

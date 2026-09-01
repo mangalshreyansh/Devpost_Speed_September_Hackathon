@@ -1,0 +1,13 @@
+{
+ "text": "Well, my brother taught me that you have to add the denominators together to get the common denominator, so adding 8, 2, and 3 gives 13. What else am I supposed to do with the bottom numbers?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

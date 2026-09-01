@@ -1,0 +1,12 @@
+{
+ "text": "Wait what's wrong with it? It just says x - 1 = 0 and x = 0 - 1 so x = -1, looks fine to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "defend10",
+   "confident"
+  ]
+ }
+}

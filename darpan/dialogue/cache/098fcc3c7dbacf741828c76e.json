@@ -1,0 +1,12 @@
+{
+ "text": "Wait what's wrong with it? It just equals 14.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "geometry.same_area_same_perimeter",
+   "76408487",
+   "defend8",
+   "confident"
+  ]
+ }
+}

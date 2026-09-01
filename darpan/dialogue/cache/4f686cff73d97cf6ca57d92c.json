@@ -1,0 +1,13 @@
+{
+ "text": "Well your teacher must be tripping, because 115 is clearly bigger than 31. More decimal places just means the number is longer, so 0.115 has to be the right one.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

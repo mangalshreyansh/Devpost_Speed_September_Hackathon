@@ -1,0 +1,13 @@
+{
+ "text": "Wait, are you asking what I got? My answer was 6010, but you still haven't told me what your answer is or why borrowing from the left is supposedly wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

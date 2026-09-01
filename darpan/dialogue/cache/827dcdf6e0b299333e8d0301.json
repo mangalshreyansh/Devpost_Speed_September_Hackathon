@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with it? It just equals 2.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "defend13",
+   "confident"
+  ]
+ }
+}

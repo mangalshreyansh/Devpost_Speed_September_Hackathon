@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just added all the top numbers together and then all the bottom numbers to get the common denominator, like my older brother showed me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

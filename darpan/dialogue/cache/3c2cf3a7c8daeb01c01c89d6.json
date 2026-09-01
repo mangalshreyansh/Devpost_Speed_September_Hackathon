@@ -1,0 +1,13 @@
+{
+ "text": "Bro, you're literally just asking me the same thing over and over again without explaining anything. If my way of splitting the exponent into $1^2 + 1^2$ is supposedly wrong, how else are you even supposed to start it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

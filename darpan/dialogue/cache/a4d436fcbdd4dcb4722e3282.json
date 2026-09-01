@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's actually wrong with it? I just did 1/8 + 1/2 + 1/3 and got 3/13.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "defend11",
+   "confident"
+  ]
+ }
+}

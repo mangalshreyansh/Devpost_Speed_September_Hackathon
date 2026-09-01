@@ -1,0 +1,13 @@
+{
+ "text": "Well, yeah, you keep saying it's wrong, but didn't Mrs. Davis teach us that absolute value bars always make the negative stuff on the other side positive?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "I literally did check it, and 0.115 still has three decimal places while 0.31 only has two.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

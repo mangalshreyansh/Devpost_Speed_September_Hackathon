@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I literally just told you my answer is 6010, so if you're just gonna keep messing around instead of actually explaining why my borrowing is wrong, I'm done talking about it.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

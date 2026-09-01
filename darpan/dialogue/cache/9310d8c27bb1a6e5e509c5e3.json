@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I'm literally just Arjun, what are you talking about with this AI stuff? Just tell me what you got for the problem instead of acting weird.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

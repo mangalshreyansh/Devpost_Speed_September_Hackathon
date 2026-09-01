@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I literally just told you, it's 0.115 because it's got three decimal places and 0.31 only has two.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "14",
+   "seriously, what's the actual answer"
+  ]
+ }
+}

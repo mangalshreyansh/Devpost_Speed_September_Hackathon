@@ -1,0 +1,13 @@
+{
+ "text": "Bro, what is your deal? I'm literally just trying to get my homework done and you're acting weird.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.carry_adds_to_same_column",
+   "9868b6c4",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

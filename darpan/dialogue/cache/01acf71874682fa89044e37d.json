@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but your teacher saying it's different doesn't really tell me *why* my rule doesn't work for the numbers.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

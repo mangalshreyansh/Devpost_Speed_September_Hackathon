@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why can't you do it that way? That's literally the rule Mr. Davis taught us for moving things across the equals sign.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.change_side_change_sign",
+   "13312a1c",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

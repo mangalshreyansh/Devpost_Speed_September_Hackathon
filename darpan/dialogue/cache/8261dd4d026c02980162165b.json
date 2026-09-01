@@ -1,0 +1,12 @@
+{
+ "text": "```json\n{\n  \"malrule_id\": \"scientific_notation.count_all_zeros_for_exponent\",\n  \"learner_summary\": \"The student isolated the four zeros from the significant digits but did not complete the conversion to scientific notation.\",\n  \"evidence\": \"Step 1: 0000, Step 2: 409\",\n  \"confidence\": 0.3\n}\n```",
+ "meta": {
+  "model": "gemini-3.5-flash",
+  "parts": [
+   "hybrid-diagnosis-v1",
+   "3acb96a0",
+   "409",
+   "('0000', '409')"
+  ]
+ }
+}

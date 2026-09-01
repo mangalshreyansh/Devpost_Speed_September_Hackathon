@@ -1,0 +1,13 @@
+{
+ "text": "My math teacher would probably just circle my working and write \"expand the brackets first\" or something annoying like that. But honestly, if you just tell me what to do with the $(1 + 1)$ part instead of being weird, that would actually help.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "13",
+   "what would a maths teacher write for this?"
+  ]
+ }
+}

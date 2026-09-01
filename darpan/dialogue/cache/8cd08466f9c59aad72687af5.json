@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why are you asking me for the correct answer when mine is right there as 6010? If you actually know a different way to do it, just tell me what you got instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "subtraction.always_borrow_left",
+   "69c8867f",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "I don't get what's wrong with (x + 1)(x + 6), you'll just have to show me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.sign_errors_in_factoring",
+   "3bfe0c8c",
+   "defend8",
+   "confident"
+  ]
+ }
+}

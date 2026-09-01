@@ -1,0 +1,13 @@
+{
+ "text": "You keep saying that, but can you actually tell me what absolute value bars are supposed to do then? I thought they literally just turn negatives into positives.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_makes_positive",
+   "b2cf95bf",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

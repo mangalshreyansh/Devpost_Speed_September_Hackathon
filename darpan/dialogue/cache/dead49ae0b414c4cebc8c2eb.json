@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what's wrong with step 2? I just added the 1, 1, and 1 from the top to get 3.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

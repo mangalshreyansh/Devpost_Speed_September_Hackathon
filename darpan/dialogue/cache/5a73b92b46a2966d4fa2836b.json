@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why can't I? If you're adding the fractions together, don't you have to add all the top parts and all the bottom parts?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "I literally just told you, I got 948. If you actually know the right way to do it, just tell me where my borrowing went wrong instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

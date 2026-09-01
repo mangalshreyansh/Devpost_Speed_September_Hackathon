@@ -1,0 +1,13 @@
+{
+ "text": "Why can't you just split up the exponent like that? That's literally how my brain thought you're supposed to do brackets with powers.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.distribute_exponent_over_addition",
+   "60846c84",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

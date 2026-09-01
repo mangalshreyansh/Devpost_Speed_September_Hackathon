@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I already told you my answer is 389 because the steps make sense. If you think it's something different, you gotta explain why my columns are wrong instead of just asking me for a number again.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.carry_adds_to_same_column",
+   "9868b6c4",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

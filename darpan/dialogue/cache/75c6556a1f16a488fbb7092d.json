@@ -1,0 +1,13 @@
+{
+ "text": "Why not? More decimal places means it's a bigger number, so 0.115 has to be the longer one.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "idk what you're on about, i just did 10 - 2 = 8 and kept going down the columns",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_subtraction.borrow_writes_10",
+   "8e8c230d",
+   "defend8",
+   "confident"
+  ]
+ }
+}

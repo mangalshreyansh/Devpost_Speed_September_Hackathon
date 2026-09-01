@@ -1,0 +1,13 @@
+{
+ "text": "The right answer is 0.115 because it has three decimal places and 0.31 only has two, so it's longer.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Well, if you don't add the top and bottom numbers, how are you actually supposed to combine them? My brother said adding the denominators together gets you the common denominator, so I don't get why that wouldn't work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.common_denominator_numerator",
+   "a5070e6b",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "Wait what's wrong with it? It just equals 4.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "functions.function_notation_is_multiplication",
+   "aaa44a23",
+   "defend8",
+   "confident"
+  ]
+ }
+}

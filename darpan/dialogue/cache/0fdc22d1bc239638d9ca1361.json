@@ -1,0 +1,12 @@
+{
+ "text": "idk what's wrong with it, you'll have to show me",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "decimals.longer_is_larger",
+   "2ea5c229",
+   "defend6",
+   "confident"
+  ]
+ }
+}
