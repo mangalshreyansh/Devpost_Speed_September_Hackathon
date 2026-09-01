@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is that wrong? I took out the common factor of $x$ first just like we learned in class.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

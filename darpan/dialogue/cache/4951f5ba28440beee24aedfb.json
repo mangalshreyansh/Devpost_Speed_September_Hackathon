@@ -1,0 +1,13 @@
+{
+ "text": "Well, just because your teacher says a different answer doesn't mean my brother's way of crossing out the $x$ terms is actually wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

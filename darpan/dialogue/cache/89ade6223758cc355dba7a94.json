@@ -1,0 +1,12 @@
+{
+ "text": "Idk what's wrong with it, you'll have to show me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "graphing.ignore_coordinate_signs",
+   "d5d62a8f",
+   "defend11",
+   "confident"
+  ]
+ }
+}

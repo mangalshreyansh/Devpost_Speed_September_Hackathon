@@ -1,0 +1,13 @@
+{
+ "text": "Well your teacher must have done it a different way, because my fraction has 12 inches on top and 1 foot on the bottom just like it's supposed to.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

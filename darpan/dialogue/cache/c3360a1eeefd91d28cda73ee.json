@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why are you asking me for the right answer when mine is right there as 14/13? If you actually know why my steps don't work, just tell me instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

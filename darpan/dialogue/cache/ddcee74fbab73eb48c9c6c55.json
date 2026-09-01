@@ -1,0 +1,12 @@
+{
+ "text": "Hold on, where at? I literally did 231 minus 6 twice and got 224.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_subtraction.borrow_into_1_equals_10",
+   "7732bcd6",
+   "defend11",
+   "confident"
+  ]
+ }
+}

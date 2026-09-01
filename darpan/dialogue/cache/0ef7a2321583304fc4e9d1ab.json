@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just did the ones, tens, and hundreds columns straight down, like you're supposed to.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

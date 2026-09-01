@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but what did your teacher actually say *why* it's wrong? Just saying it's different doesn't prove my way doesn't work.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

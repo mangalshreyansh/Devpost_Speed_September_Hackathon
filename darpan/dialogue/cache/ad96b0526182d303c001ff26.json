@@ -1,0 +1,13 @@
+{
+ "text": "Well, that's literally how my older brother taught me to simplify things, so I'm pretty sure it works. Can you actually explain why you can't cross them out like that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

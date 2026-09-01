@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just turned 2.14 into 214 and 1.5 into 15, multiplied them together, and got 3210.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

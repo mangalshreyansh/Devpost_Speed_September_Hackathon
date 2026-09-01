@@ -1,0 +1,13 @@
+{
+ "text": "Says who? That's just how I always add numbers up and it hasn't failed me yet.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.add_all_digits",
+   "8df5fdd0",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

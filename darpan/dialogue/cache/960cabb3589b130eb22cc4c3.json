@@ -1,0 +1,13 @@
+{
+ "text": "It's $x^{11}$ because you just add 5, 4, and 2 together since all the bases are $x$.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

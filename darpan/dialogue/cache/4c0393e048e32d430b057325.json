@@ -1,0 +1,13 @@
+{
+ "text": "Why not? The 12 inches is on top and the 1 foot is on the bottom, exactly how a conversion factor is supposed to look.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

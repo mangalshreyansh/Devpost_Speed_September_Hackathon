@@ -1,0 +1,12 @@
+{
+ "text": "Idk man, it all looks fine to me, what's wrong with it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "functions.function_distributive_property",
+   "5640a93f",
+   "defend7",
+   "confident"
+  ]
+ }
+}

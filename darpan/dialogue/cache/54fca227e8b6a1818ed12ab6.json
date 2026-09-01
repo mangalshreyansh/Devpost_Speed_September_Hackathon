@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with that? I just did 4×3 + 4×3 and got 24.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "geometry.count_net_perimeter_as_surface_area",
+   "f7a30c57",
+   "defend9",
+   "confident"
+  ]
+ }
+}

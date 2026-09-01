@@ -1,0 +1,13 @@
+{
+ "text": "Well, yeah, I added them all up, so shouldn't it be $x^{11}$ since all the bases are $x$?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

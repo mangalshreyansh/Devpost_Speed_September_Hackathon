@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I literally just multiplied the columns straight down like my teacher showed us, so I don't see how it's wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

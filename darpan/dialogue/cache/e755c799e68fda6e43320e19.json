@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what are you talking about? I'm literally just Arjun, and I'm just trying to finish my algebra homework before soccer practice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

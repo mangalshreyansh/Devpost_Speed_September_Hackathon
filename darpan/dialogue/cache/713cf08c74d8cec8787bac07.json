@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what do you mean? I literally just put |-7| to get 7 and added 1 to it, how else are you supposed to do it?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

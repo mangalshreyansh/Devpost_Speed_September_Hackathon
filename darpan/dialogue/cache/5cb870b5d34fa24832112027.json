@@ -1,0 +1,13 @@
+{
+ "text": "Well, you keep saying that, but you still haven't told me what's actually wrong with just adding the tops and the bottoms. That's how math usually works, so you're gonna have to explain why it's suddenly different here.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

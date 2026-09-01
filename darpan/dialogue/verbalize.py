@@ -34,11 +34,15 @@ from .state import Belief, PeerState
 class Utterance:
     """One line from Arjun, with the provenance needed to audit it."""
 
-    text: str
+    text: str              # what the student actually sees
     source: str            # "template" | "model"
     belief: Belief
     guardrail_verdict: str
     fell_back: bool = False
+    model_text: str = ""   # raw model output, kept even when rejected, so
+                           # eval/faithfulness.py can score both arms on the
+                           # same footing instead of inferring drift from
+                           # whether a fallback happened
 
     def to_dict(self) -> dict:
         return {
@@ -186,14 +190,18 @@ class Verbalizer:
             key_parts=(trace.malrule_id, trace.problem_hash, phase, state.belief.value),
         )
         if not text:
-            return Utterance(template, "template", state.belief, "no model output", True)
+            return Utterance(template, "template", state.belief,
+                             "no model output", True, model_text="")
 
         verdict = self._check(text, trace, state)
         if not verdict.ok:
             self.violations.append(f"{trace.malrule_id}/{phase}: {verdict.describe()}")
-            return Utterance(template, "template", state.belief, verdict.describe(), True)
+            return Utterance(template, "template", state.belief,
+                             verdict.describe(), True, model_text=text)
 
-        return Utterance(text.strip().strip('"'), "model", state.belief, "grounded")
+        cleaned = text.strip().strip('"')
+        return Utterance(cleaned, "model", state.belief, "grounded",
+                         model_text=cleaned)
 
     def _check(self, text: str, trace: Trace, state: PeerState) -> guardrail.Verdict:
         """

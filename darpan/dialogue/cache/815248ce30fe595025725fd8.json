@@ -1,0 +1,13 @@
+{
+ "text": "I already told you, it's 224. If you actually did the borrowing right instead of just guessing, you'd get the same thing.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_into_1_equals_10",
+   "7732bcd6",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

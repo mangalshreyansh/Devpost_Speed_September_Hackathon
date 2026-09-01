@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just changed $1$ into $1/1$, added the tops together to get $14$, and the bottoms together to get $13$.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

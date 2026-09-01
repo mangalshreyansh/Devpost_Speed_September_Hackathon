@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I am literally just trying to do my homework, and the rule is you just add the exponents when you multiply.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

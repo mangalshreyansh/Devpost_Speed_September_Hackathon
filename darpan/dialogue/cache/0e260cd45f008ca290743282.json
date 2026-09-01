@@ -1,0 +1,13 @@
+{
+ "text": "That doesn't make any sense, how else are you supposed to write the 12 inches and 1 foot if not as a fraction?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

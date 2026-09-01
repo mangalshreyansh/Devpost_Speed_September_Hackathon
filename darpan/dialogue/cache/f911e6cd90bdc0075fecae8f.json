@@ -1,0 +1,13 @@
+{
+ "text": "What about step 2? I just added 13 and 1 to get 14, which seems right to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

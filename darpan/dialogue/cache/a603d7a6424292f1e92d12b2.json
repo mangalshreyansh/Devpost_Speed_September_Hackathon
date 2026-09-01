@@ -1,0 +1,13 @@
+{
+ "text": "Says who? The bars just act like parentheses, so you drop the absolute value on the $x$ first and then add the one.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

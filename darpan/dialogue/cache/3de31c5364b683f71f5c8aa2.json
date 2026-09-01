@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I just added up the lengths of all the outer edges of the net to get the total distance around it.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "geometry.count_net_perimeter_as_surface_area",
+   "f7a30c57",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

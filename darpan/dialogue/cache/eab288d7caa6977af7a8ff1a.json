@@ -1,0 +1,13 @@
+{
+ "text": "I mean, I literally used the conversion factor that 12 inches equals one foot, so I don't get why multiplying them is wrong.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

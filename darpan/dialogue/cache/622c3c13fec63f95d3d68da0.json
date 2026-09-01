@@ -1,0 +1,13 @@
+{
+ "text": "Dude, you keep saying I can't do it that way, but you aren't actually explaining what's wrong with my steps. I rearranged it to $y = 7x + 10$, so how is the number at the end not the slope?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

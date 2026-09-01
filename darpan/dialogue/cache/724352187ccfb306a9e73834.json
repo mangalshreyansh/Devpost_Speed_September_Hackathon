@@ -1,0 +1,12 @@
+{
+ "text": "You'll gotta show me what's wrong, I just did 214 and 15 to get 3210 and it looks fine.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "defend8",
+   "confident"
+  ]
+ }
+}

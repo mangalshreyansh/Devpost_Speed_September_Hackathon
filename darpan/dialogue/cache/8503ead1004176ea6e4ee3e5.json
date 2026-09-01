@@ -1,0 +1,13 @@
+{
+ "text": "Why would I tell you a different answer when mine is already right? If you actually know how to do it your way, just explain it instead of trying to trick me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

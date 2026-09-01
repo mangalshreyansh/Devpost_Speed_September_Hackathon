@@ -1,0 +1,13 @@
+{
+ "text": "I literally *did* tell you, it's (6.0, 6.5). If your answer is different, you're the one who messed up the addition somewhere.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "graphing.ignore_coordinate_signs",
+   "d5d62a8f",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

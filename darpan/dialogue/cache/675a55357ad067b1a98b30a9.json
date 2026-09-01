@@ -1,0 +1,13 @@
+{
+ "text": "I already told you, it's 224 because 10 minus 6 is 4 and then you just bring down the rest. If you've got a different answer, you're the one who must have messed up the borrowing part.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_into_1_equals_10",
+   "7732bcd6",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

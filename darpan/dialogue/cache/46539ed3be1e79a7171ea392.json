@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why not? Aren't coordinates just like distances on a map, so they have to be positive anyway?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "graphing.ignore_coordinate_signs",
+   "d5d62a8f",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

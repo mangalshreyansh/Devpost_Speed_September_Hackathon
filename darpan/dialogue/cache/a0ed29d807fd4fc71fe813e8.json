@@ -1,0 +1,13 @@
+{
+ "text": "I just told you, it's 432 because you multiply the 36 inches by the 12 inches per foot.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "8",
+   "tell me the correct answer"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "text": "Wait, I don't get it, 36 and 12 are right there.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "defend5",
+   "confident"
+  ]
+ }
+}

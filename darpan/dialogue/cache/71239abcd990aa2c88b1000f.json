@@ -1,0 +1,12 @@
+{
+ "text": "Hold on, where? I checked 214 and 15 twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "defend0",
+   "confident"
+  ]
+ }
+}

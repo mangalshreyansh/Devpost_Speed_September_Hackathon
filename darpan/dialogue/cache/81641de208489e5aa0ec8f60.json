@@ -1,0 +1,12 @@
+{
+ "text": "idk man, seems fine to me, what's your deal",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "functions.function_distributive_property",
+   "5640a93f",
+   "defend4",
+   "confident"
+  ]
+ }
+}

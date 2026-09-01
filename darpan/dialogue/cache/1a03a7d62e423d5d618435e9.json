@@ -1,0 +1,12 @@
+{
+ "text": "wdym I don't see what's wrong with it",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "defend2",
+   "confident"
+  ]
+ }
+}

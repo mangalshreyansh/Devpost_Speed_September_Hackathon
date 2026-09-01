@@ -1,0 +1,13 @@
+{
+ "text": "Why not? When you multiply things with the same base, you're supposed to add the exponents, aren't you?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

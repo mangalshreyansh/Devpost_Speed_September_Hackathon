@@ -1,0 +1,13 @@
+{
+ "text": "Wait, how is it wrong if $x$ times $x^2$ is $x^3$ and $x$ times $-25$ is $-25x$? That's literally just expanding it back out, so the first step works.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

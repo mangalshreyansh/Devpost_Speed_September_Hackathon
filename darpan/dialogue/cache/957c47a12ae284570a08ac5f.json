@@ -1,0 +1,12 @@
+{
+ "text": "Idk what you mean, I just did $x^3 - 25x = x(x^2 - 25)$ and that's it.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "defend5",
+   "confident"
+  ]
+ }
+}

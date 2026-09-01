@@ -1,0 +1,12 @@
+{
+ "text": "Idk, I still don't see what's wrong with getting 24 for the net perimeter of 4×3 + 4×3.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "geometry.count_net_perimeter_as_surface_area",
+   "f7a30c57",
+   "defend0",
+   "confident"
+  ]
+ }
+}

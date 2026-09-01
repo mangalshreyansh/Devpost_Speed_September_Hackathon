@@ -1,0 +1,13 @@
+{
+ "text": "Look at step 2 again? I just combined the $1x$ and $2x$ and canceled them out with the $4x$ on the other side, so $16$ is left by itself.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

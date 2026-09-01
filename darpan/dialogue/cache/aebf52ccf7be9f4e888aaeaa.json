@@ -1,0 +1,13 @@
+{
+ "text": "Well, your teacher probably just used a different method, but my way makes way more sense since you just go straight down the columns.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

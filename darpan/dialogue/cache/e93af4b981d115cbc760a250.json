@@ -1,0 +1,13 @@
+{
+ "text": "Wait, how is it wrong? I literally just canceled the $x$ terms on the left with the $1x$ and $2x$ on the right, which leaves $16$ divided by $4$.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

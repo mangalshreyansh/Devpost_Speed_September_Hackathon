@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I've checked it like five times already and the math in every single step works out fine. If you can't even tell me what's actually wrong with it, then my answer is 26.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "functions.function_distributive_property",
+   "5640a93f",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

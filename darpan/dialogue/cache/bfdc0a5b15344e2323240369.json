@@ -1,0 +1,13 @@
+{
+ "text": "Says who? Mr. Davis literally said to always look for a greatest common factor first, and $x$ is definitely the GCF here.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

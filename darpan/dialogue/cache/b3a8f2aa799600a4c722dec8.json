@@ -1,0 +1,12 @@
+{
+ "text": "Hold on, where? I literally checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "defend3",
+   "confident"
+  ]
+ }
+}

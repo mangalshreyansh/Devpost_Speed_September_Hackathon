@@ -1,0 +1,13 @@
+{
+ "text": "Well if that's not how it works, then how are you even supposed to do it? To me, numbers are just made of digits, so adding them all together makes total sense.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.add_all_digits",
+   "8df5fdd0",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

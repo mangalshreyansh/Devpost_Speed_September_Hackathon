@@ -1,0 +1,12 @@
+{
+ "text": "Wait, where though? I checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "defend0",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, how else are you supposed to multiply decimals if you don't just clear the points to make it normal numbers first?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

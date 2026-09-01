@@ -1,0 +1,12 @@
+{
+ "text": "Wait, where though? I checked it twice.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "defend10",
+   "confident"
+  ]
+ }
+}

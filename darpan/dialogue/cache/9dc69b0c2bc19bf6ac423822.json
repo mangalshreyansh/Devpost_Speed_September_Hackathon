@@ -1,0 +1,13 @@
+{
+ "text": "I literally just checked it and 5 plus 4 plus 2 is 11, so what else is there to check?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what do you mean? There are 12 inches in a foot, so I just multiplied 36 by 12 and got 432.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

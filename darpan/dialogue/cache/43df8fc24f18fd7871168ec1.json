@@ -1,0 +1,13 @@
+{
+ "text": "Bro, stop dodging and actually explain why my 10 at the end of $y = 7x + 10$ isn't the slope. If you actually know how it works, tell me what's wrong with $y = mx + b$ having the number there instead of just playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

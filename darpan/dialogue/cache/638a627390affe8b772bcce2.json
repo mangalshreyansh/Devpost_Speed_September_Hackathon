@@ -1,0 +1,12 @@
+{
+ "text": "You gotta show me what you mean, I don't see anything wrong with 3210.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "defend5",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "The answer is $x(x^2 - 25)$, because when you multiply the $x$ back in, you get the original problem right back.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

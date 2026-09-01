@@ -1,0 +1,13 @@
+{
+ "text": "Well, yeah, you keep saying it's wrong, but you're not actually explaining why. I just added the top numbers together and the bottom numbers together, which makes total sense to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "fractions.add_numerators_denominators",
+   "d6a36671",
+   "1",
+   "no, it's definitely wrong"
+  ]
+ }
+}

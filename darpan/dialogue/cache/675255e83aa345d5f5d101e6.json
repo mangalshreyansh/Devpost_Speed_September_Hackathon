@@ -1,0 +1,13 @@
+{
+ "text": "It's 432, like I literally just said. Did you even read my working?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

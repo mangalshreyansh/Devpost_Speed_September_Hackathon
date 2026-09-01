@@ -1,0 +1,12 @@
+{
+ "text": "Wait, which part is wrong? It looks fine to me, I just did x³ - 25x = x(x² - 25).",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "defend10",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Why not? I took 1 from the tens place and added it to the one, so it became 10 minus 6.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_into_1_equals_10",
+   "7732bcd6",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

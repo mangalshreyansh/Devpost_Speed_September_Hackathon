@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with it? It looks fine to me, I just did 5 + 4 + 2 to get 11 for x^11.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "defend3",
+   "confident"
+  ]
+ }
+}

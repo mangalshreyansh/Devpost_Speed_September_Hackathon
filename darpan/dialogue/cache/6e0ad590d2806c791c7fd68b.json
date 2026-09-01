@@ -1,0 +1,13 @@
+{
+ "text": "Why not? Removing the decimals makes them whole numbers so the multiplication is way easier, and 214 times 15 definitely equals 3210.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I literally am Arjun, and I *did* solve it properly by taking out the $x$ first. If you don't believe me, just look at the distributive property.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

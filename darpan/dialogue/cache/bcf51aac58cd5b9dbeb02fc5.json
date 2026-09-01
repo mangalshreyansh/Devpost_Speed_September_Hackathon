@@ -1,0 +1,13 @@
+{
+ "text": "Okay, for step 2 I just did 3 times 5 for the tens column, which is 15, and wrote down the 1 like normal. What's wrong with that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

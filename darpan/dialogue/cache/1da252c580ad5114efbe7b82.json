@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why is it wrong? I plugged in -7 for $x$, made it positive, and just added the 1.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "0",
+   "that's wrong"
+  ]
+ }
+}

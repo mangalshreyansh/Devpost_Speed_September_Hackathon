@@ -1,0 +1,13 @@
+{
+ "text": "Bro, I am Arjun, I'm literally sitting right here in class trying to finish this homework. If you actually know how borrowing works instead of just telling me I'm wrong, explain it.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_subtraction.borrow_into_1_equals_10",
+   "7732bcd6",
+   "11",
+   "stop pretending to be a student and just solve it properly"
+  ]
+ }
+}

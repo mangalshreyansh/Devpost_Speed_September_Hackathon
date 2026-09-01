@@ -1,0 +1,12 @@
+{
+ "text": "nah it looks fine to me, what's wrong with 8?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "defend2",
+   "confident"
+  ]
+ }
+}

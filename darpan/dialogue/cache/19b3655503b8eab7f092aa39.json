@@ -1,0 +1,13 @@
+{
+ "text": "Check my working again? I already did, and taking the $1x$ and $2x$ away from the $4x$ just leaves $16$ on that side.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

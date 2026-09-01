@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with it? The 1, 1, 1, 9, 6, and 2 just make 20, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "buggy_addition.add_all_digits",
+   "8df5fdd0",
+   "defend9",
+   "confident"
+  ]
+ }
+}

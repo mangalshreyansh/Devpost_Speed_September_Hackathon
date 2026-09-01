@@ -1,0 +1,13 @@
+{
+ "text": "Why not? If $f(3+2)$ means you're doing things with 3 and 2, splitting them up into $f(3)$ and $f(2)$ is literally just doing the math in parts.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "functions.function_distributive_property",
+   "5640a93f",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

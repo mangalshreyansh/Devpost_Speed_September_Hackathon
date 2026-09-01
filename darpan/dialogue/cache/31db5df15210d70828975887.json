@@ -1,0 +1,12 @@
+{
+ "text": "Wait, what's wrong with $x^3 - 25x = x(x^2 - 25)$? It looks totally fine to me.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "defend7",
+   "confident"
+  ]
+ }
+}

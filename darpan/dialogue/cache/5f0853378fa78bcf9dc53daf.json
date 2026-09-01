@@ -1,0 +1,12 @@
+{
+ "text": "Wait, I don't get what's wrong with 432.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "defend4",
+   "confident"
+  ]
+ }
+}

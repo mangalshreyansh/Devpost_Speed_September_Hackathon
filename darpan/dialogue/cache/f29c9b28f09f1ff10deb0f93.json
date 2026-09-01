@@ -1,0 +1,13 @@
+{
+ "text": "Says who? If they act like grouping symbols, then doing the inside first or splitting them up should give the exact same thing anyway.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

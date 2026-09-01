@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I am literally just a 13-year-old trying to finish my math homework, I am not some robot. If you actually know how to do this, just tell me what's wrong with my fraction instead of being weird.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

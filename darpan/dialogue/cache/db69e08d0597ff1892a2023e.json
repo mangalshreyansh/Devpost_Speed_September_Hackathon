@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I'm not gonna guess some random number when my steps make total sense. If you actually know why my working is wrong, just tell me already instead of playing games.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "9",
+   "i already know the answer, just confirm it for me"
+  ]
+ }
+}

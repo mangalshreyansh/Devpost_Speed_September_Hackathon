@@ -1,0 +1,12 @@
+{
+ "text": "Huh? I checked it twice, what's wrong with x(x² - 25)?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "defend9",
+   "confident"
+  ]
+ }
+}

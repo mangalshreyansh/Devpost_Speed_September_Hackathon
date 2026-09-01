@@ -1,0 +1,13 @@
+{
+ "text": "I already checked it like three times and when I multiply it out it still gives me $x^3 - 25x$, so I don't know what else I'm supposed to be seeing here.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

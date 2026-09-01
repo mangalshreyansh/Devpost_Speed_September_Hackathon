@@ -1,0 +1,13 @@
+{
+ "text": "Well, why not? My teacher literally said to multiply column by column just like adding, so that's all I did.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

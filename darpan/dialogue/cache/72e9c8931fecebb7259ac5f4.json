@@ -1,0 +1,13 @@
+{
+ "text": "I mean, I already told you it's 3210 since 214 times 15 is literally 3210.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "decimals.ignore_decimal_point",
+   "beb4b177",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

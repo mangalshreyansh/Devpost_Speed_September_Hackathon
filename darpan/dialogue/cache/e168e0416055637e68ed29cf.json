@@ -1,0 +1,12 @@
+{
+ "text": "idk man x(x² - 25) looks fine to me, what's your point",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "factoring.incomplete_factoring",
+   "42cf020d",
+   "defend2",
+   "confident"
+  ]
+ }
+}

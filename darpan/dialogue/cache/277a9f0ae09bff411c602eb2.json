@@ -1,0 +1,13 @@
+{
+ "text": "Well yeah, but my teacher literally said when you're multiplying with the same base you just add the exponents, so that's all I did.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "Wait, why can't I? I just got rid of the matching $x$ terms on both sides like you're supposed to and solved for $x$.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "3",
+   "you can't do it that way"
+  ]
+ }
+}

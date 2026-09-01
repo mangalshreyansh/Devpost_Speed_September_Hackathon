@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I'm literally just Arjun, I'm not some robot, and my working is right because you just add the exponents when you multiply.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "exponents.add_exponents_for_power_of_power",
+   "6cb88f55",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

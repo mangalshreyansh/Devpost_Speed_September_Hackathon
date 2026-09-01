@@ -1,0 +1,13 @@
+{
+ "text": "Step 2 is just the equation from the question, $7x - y = -10$. What's wrong with that?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

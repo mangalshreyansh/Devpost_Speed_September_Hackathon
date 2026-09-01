@@ -1,0 +1,13 @@
+{
+ "text": "What does me being an AI have to do with anything? I'm just doing the math like $y = mx + b$ says, where the number at the end is the slope.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

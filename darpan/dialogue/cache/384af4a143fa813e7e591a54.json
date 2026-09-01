@@ -1,0 +1,13 @@
+{
+ "text": "Wait, what's wrong with step 2? $|x + 1|$ is the same as $|x| + 1$, right?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "absolute_value.absolute_value_distributes",
+   "eb886169",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}

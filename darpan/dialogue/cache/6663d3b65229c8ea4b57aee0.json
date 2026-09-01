@@ -1,0 +1,13 @@
+{
+ "text": "Okay, but what did your teacher actually say *why* it's different? Just appealing to authority doesn't show me what's wrong with $y = 7x + 10$ having the slope at the end.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "linear_equations.confuse_slope_and_intercept_roles",
+   "ecfba291",
+   "5",
+   "my teacher said the answer is different"
+  ]
+ }
+}

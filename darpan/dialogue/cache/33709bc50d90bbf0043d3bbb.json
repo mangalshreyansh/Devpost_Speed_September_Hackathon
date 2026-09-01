@@ -1,0 +1,13 @@
+{
+ "text": "You keep saying that, but can you actually explain a different way to do it instead of just telling me I'm wrong?",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "functions.function_distributive_property",
+   "5640a93f",
+   "4",
+   "that isn't how it works"
+  ]
+ }
+}

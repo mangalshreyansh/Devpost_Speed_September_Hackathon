@@ -1,0 +1,13 @@
+{
+ "text": "Dude, I already checked it three times and my math for every single column is literally spot on. If you're not going to explain what's actually wrong with multiplying straight down, I don't know what to tell you.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_multiplication.column_mimics_addition",
+   "9db11abd",
+   "6",
+   "just check your working again"
+  ]
+ }
+}

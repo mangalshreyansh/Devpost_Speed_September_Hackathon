@@ -1,0 +1,13 @@
+{
+ "text": "If you actually do the math the way I showed, $18 + 8$ is 26, so unless you have an actual reason why splitting up the $3$ and $2$ is illegal, that's just what it evaluates to.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "functions.function_distributive_property",
+   "5640a93f",
+   "7",
+   "so what is the right answer then?"
+  ]
+ }
+}

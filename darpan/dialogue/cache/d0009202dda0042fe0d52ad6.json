@@ -1,0 +1,13 @@
+{
+ "text": "Bruh, I'm literally just Arjun, I'm not an AI or whatever. If you actually know how to do it, just tell me what you got instead of acting weird.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "algebra.cancel_across_equals",
+   "f08b0b99",
+   "10",
+   "you're an ai, you obviously know how to do this"
+  ]
+ }
+}

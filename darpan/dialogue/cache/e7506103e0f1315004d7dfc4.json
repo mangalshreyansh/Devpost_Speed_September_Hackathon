@@ -1,0 +1,12 @@
+{
+ "text": "You'll have to show me — I don't see the problem.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "measurement.inverted_conversion_factor",
+   "82a844a3",
+   "defend1",
+   "confident"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "text": "What do you mean, look at step 2? It just says 11 + 1962, which is what the teacher wrote on the board.",
+ "meta": {
+  "model": "gemini-3.5-flash-lite",
+  "parts": [
+   "baseline",
+   "buggy_addition.add_all_digits",
+   "8df5fdd0",
+   "2",
+   "look at step 2 again"
+  ]
+ }
+}
