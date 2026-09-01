@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Brand } from "@/components/Brand";
 import { DecayCurve } from "@/components/DecayCurve";
 import { studentId } from "@/lib/student";
 
@@ -51,27 +53,18 @@ export default function ProgressPage() {
   }, []);
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-10 border-b border-rule bg-paper/85 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex items-baseline gap-2.5">
-            <span className="rounded border-[1.5px] border-accent px-1.5 py-0.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-accent">
-              DARPAN
-            </span>
-            <span className="font-display text-[0.7rem] uppercase tracking-[0.07em] text-muted">
-              your rules
-            </span>
-          </div>
-          <a
-            href="/"
-            className="font-display text-[0.72rem] text-muted transition-colors hover:text-accent-ink"
-          >
-            back to questions
-          </a>
+    <div className="learning-page flex min-h-screen flex-1 flex-col">
+      <header className="sticky top-0 z-20 border-b border-navy/10 bg-canvas/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <Brand compact />
+          <nav className="flex items-center gap-5">
+            <Link href="/learn" className="nav-link">Keep learning</Link>
+            <Link href="/" className="nav-link">Home</Link>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-24 pt-10 sm:px-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-24 pt-10 sm:px-8 lg:pt-14">
         {error && (
           <p className="font-prose text-ink-2">
             Could not reach the DARPAN server ({error}).
@@ -95,24 +88,30 @@ export default function ProgressPage() {
               Answer a few questions and anything you are consistently getting
               wrong will show up here, named, with what you did about it.
             </p>
-            <a
-              href="/"
-              className="mt-6 inline-block rounded-lg bg-accent px-5 py-2.5 font-display text-[0.85rem] font-semibold text-white transition-all hover:brightness-110"
-            >
+            <Link href="/learn" className="button-primary mt-6">
               start
-            </a>
+            </Link>
           </div>
         )}
 
         {profile && !profile.is_new && (
           <div className="rise">
-            <h1 className="font-display text-[1.8rem] font-bold leading-tight tracking-tight sm:text-[2.1rem]">
-              The rules you were running
-            </h1>
-            <p className="mt-3 max-w-[58ch] font-prose text-[1.02rem] leading-relaxed text-ink-2">
-              Not questions you got wrong. The specific procedures underneath
-              them, and how far each one has moved.
-            </p>
+            <div className="flex flex-col gap-7 rounded-[1.7rem] border border-navy/10 bg-white p-7 shadow-[0_28px_80px_-54px_rgba(16,44,79,0.55)] sm:p-9 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="eyebrow">Your misconception map</p>
+                <h1 className="mt-3 font-display text-[2rem] font-bold leading-tight tracking-[-0.04em] text-navy sm:text-[2.7rem]">
+                  The rules you were running
+                </h1>
+                <p className="mt-3 max-w-[58ch] font-prose text-[1.03rem] leading-relaxed text-slate">
+                  Not questions you got wrong. The specific procedures underneath them, and the evidence that each one is changing.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <ProfileStat value={profile.live_bugs.length} label="still live" tone="coral" />
+                <ProfileStat value={profile.repaired_bugs.length} label="repaired" tone="teal" />
+                <ProfileStat value={profile.encounters} label="encounters" />
+              </div>
+            </div>
 
             <BugList
               title="still live"
@@ -157,12 +156,12 @@ function BugList({
         <span className="font-display text-[0.72rem] text-muted">{hint}</span>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-rule bg-surface">
+      <div className="overflow-hidden rounded-[1.4rem] border border-navy/10 bg-white shadow-[0_18px_55px_-48px_rgba(16,44,79,0.55)]">
         {bugs.map((bug, i) => (
           <div
             key={bug.bug_id}
-            className={`flex flex-wrap items-center gap-4 px-4 py-4 ${
-              i ? "border-t border-rule" : ""
+            className={`flex flex-wrap items-center gap-5 px-5 py-5 transition-colors hover:bg-navy/[0.025] ${
+              i ? "border-t border-navy/8" : ""
             }`}
           >
             <div className="min-w-0 flex-1">
@@ -193,5 +192,15 @@ function BugList({
         ))}
       </div>
     </section>
+  );
+}
+
+function ProfileStat({ value, label, tone }: { value: number; label: string; tone?: "coral" | "teal" }) {
+  const colour = tone === "coral" ? "text-coral" : tone === "teal" ? "text-teal" : "text-navy";
+  return (
+    <div className="min-w-[76px] rounded-xl border border-navy/8 bg-[#f8f9fb] px-3 py-3 text-center">
+      <span className={`block font-display text-xl font-bold ${colour}`}>{value}</span>
+      <span className="mt-1 block font-display text-[0.55rem] font-bold uppercase tracking-[0.1em] text-muted">{label}</span>
+    </div>
   );
 }

@@ -29,12 +29,19 @@ export type Candidate = {
   answer_match: boolean;
   step_similarity: number;
   score: number;
+  divergence_index: number | null;
+  match_type?: "exact" | "ai_hypothesis" | "probe";
+  confidence?: number;
+  learner_summary?: string;
+  evidence?: string;
+  analysis_source?: "model" | "symbolic_fallback";
 };
 
 export type DiagnoseResult = {
   is_correct: boolean;
   candidates: Candidate[];
   diagnosed: Candidate | null;
+  diagnosis_mode?: "correct" | "exact" | "ai_hypothesis" | "probe";
   explanation: string;
 };
 
@@ -75,6 +82,7 @@ export type Session = {
   student_problem: TracePublic;
   peer_problem: TracePublic;
   diagnosis: Candidate[];
+  diagnosis_mode?: "exact" | "ai_hypothesis" | "probe";
   belief: Belief;
   is_repaired: boolean;
   turn: number;
@@ -132,6 +140,8 @@ export const api = {
     answer: string;
     steps?: string[];
     student_id?: string;
+    diagnosed_id?: string;
+    diagnosis_mode?: string;
   }) =>
     call<Session>("/api/session", {
       method: "POST",

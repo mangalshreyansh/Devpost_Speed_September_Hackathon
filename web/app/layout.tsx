@@ -33,9 +33,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DARPAN",
+  title: "DARPAN — Learn by repairing the rule",
   description:
-    "An AI classmate that makes your mistakes, so you have to fix them.",
+    "A diagnostic AI classmate that mirrors your mathematical misconception so you can teach your way out of it.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

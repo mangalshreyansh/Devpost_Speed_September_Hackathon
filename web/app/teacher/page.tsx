@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Brand } from "@/components/Brand";
 
 /*
   The teacher's Monday morning.
@@ -87,17 +89,18 @@ export default function TeacherPage() {
 
   return (
     <Shell>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+      <div className="mb-8 flex flex-col gap-7 rounded-[1.7rem] border border-navy/10 bg-white p-7 shadow-[0_28px_80px_-54px_rgba(16,44,79,0.55)] sm:p-9 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.11em] text-muted">
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-coral shadow-[0_0_0_4px_rgba(220,63,103,0.1)]" />
+            <span className="eyebrow">
               class {data.class_id}
             </span>
           </div>
-          <h1 className="font-display text-[1.9rem] font-bold leading-tight tracking-tight sm:text-[2.2rem]">
+          <h1 className="font-display text-[2rem] font-bold leading-tight tracking-[-0.04em] text-navy sm:text-[2.7rem]">
             What this class is getting wrong
           </h1>
+          <p className="mt-3 max-w-[62ch] font-prose text-base leading-relaxed text-slate">Shared faulty procedures, grouped into the lessons worth teaching and the conversations worth having.</p>
         </div>
         <dl className="flex gap-7">
           <Stat label="students" value={data.student_count} />
@@ -107,17 +110,19 @@ export default function TeacherPage() {
       </div>
 
       {data.synthetic && (
-        <p className="mb-7 rounded-lg border border-rule bg-surface-2 px-4 py-2.5 font-display text-[0.75rem] text-muted">
-          {data.note} Every figure below is generated so the screen can be shown
-          without inventing claims about real children.
-        </p>
+        <div className="mb-8 flex gap-3 rounded-xl border border-navy/8 bg-white/70 px-4 py-3.5">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-navy/[0.06] font-display text-xs font-bold text-navy">i</span>
+          <p className="font-prose text-sm leading-relaxed text-slate">
+            <strong className="font-display text-xs text-navy">{data.note}</strong>{" "}
+            Every figure below is generated so this workflow can be demonstrated without inventing claims about real children.
+          </p>
+        </div>
       )}
 
       <Section
         title="Worth a lesson"
         hint="held by a fifth of the class or more"
         clusters={widespread}
-        total={data.student_count}
         open={open}
         setOpen={setOpen}
       />
@@ -126,7 +131,6 @@ export default function TeacherPage() {
         title="Worth a word with a few people"
         hint="the long tail, better handled one to one"
         clusters={tail}
-        total={data.student_count}
         open={open}
         setOpen={setOpen}
         muted
@@ -139,7 +143,6 @@ function Section({
   title,
   hint,
   clusters,
-  total,
   open,
   setOpen,
   muted,
@@ -147,7 +150,6 @@ function Section({
   title: string;
   hint: string;
   clusters: Cluster[];
-  total: number;
   open: string | null;
   setOpen: (v: string | null) => void;
   muted?: boolean;
@@ -155,18 +157,17 @@ function Section({
   if (!clusters.length) return null;
   return (
     <section className="mb-10">
-      <div className="mb-3 flex items-baseline gap-3">
-        <h2 className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.11em] text-muted">
+      <div className="mb-3 flex flex-wrap items-baseline gap-3">
+        <h2 className="font-display text-[0.72rem] font-bold uppercase tracking-[0.12em] text-navy">
           {title}
         </h2>
-        <span className="font-display text-[0.72rem] text-rule-2">{hint}</span>
+        <span className="font-prose text-sm text-muted">{hint}</span>
       </div>
-      <div className="overflow-hidden rounded-xl border border-rule bg-surface">
+      <div className="overflow-hidden rounded-[1.4rem] border border-navy/10 bg-white shadow-[0_18px_55px_-48px_rgba(16,44,79,0.55)]">
         {clusters.map((c, i) => (
           <ClusterRow
             key={c.bug_id}
             cluster={c}
-            total={total}
             first={i === 0}
             expanded={open === c.bug_id}
             onToggle={() => setOpen(open === c.bug_id ? null : c.bug_id)}
@@ -180,26 +181,24 @@ function Section({
 
 function ClusterRow({
   cluster,
-  total,
   first,
   expanded,
   onToggle,
   muted,
 }: {
   cluster: Cluster;
-  total: number;
   first: boolean;
   expanded: boolean;
   onToggle: () => void;
   muted?: boolean;
 }) {
   return (
-    <div className={first ? "" : "border-t border-rule"}>
+    <div className={first ? "" : "border-t border-navy/8"}>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-surface-2"
+        className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-navy/[0.025]"
       >
         {/* Severity as a bar, not only a number, so the shape reads at a glance. */}
         <span
@@ -209,7 +208,7 @@ function ClusterRow({
             opacity: muted ? 1 : 0.35 + cluster.share * 0.65,
           }}
         />
-        <span className="w-14 shrink-0 font-mono text-lg font-bold tnum text-ink">
+        <span className={`w-14 shrink-0 font-mono text-lg font-bold tnum ${muted ? "text-slate" : "text-coral-deep"}`}>
           {cluster.count}
         </span>
         <span className="min-w-0 flex-1">
@@ -227,7 +226,7 @@ function ClusterRow({
       </button>
 
       {expanded && (
-        <div className="border-t border-rule bg-surface-2 px-4 py-4">
+        <div className="border-t border-navy/8 bg-[#f8f9fb] px-5 py-5">
           <p className="mb-4 max-w-[68ch] font-prose text-[0.98rem] leading-relaxed text-ink-2">
             {cluster.description}
           </p>
@@ -245,7 +244,7 @@ function ClusterRow({
               </span>
             ))}
           </div>
-          <p className="mt-4 max-w-[62ch] font-prose text-[0.95rem] leading-relaxed text-ink">
+          <p className="mt-5 max-w-[66ch] rounded-xl border border-teal/10 bg-teal-soft p-4 font-prose text-[0.95rem] leading-relaxed text-slate">
             Five minutes on contrasting cases: put a correct worked example
             beside one built from this exact rule, and ask the class which is
             which and why. Every student above will be looking at their own
@@ -273,11 +272,11 @@ function Stat({
         ? "text-correct"
         : "text-ink";
   return (
-    <div>
-      <dt className="font-display text-[0.66rem] uppercase tracking-[0.1em] text-muted">
+    <div className="min-w-[82px] rounded-xl border border-navy/8 bg-[#f8f9fb] px-3 py-3 text-center">
+      <dt className="font-display text-[0.58rem] font-bold uppercase tracking-[0.1em] text-muted">
         {label}
       </dt>
-      <dd className={`font-display text-2xl font-bold tnum ${colour}`}>
+      <dd className={`mt-1 font-display text-2xl font-bold tnum ${colour}`}>
         {value}
       </dd>
     </div>
@@ -286,26 +285,17 @@ function Stat({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-10 border-b border-rule bg-paper/85 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex items-baseline gap-2.5">
-            <span className="rounded border-[1.5px] border-accent px-1.5 py-0.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.16em] text-accent">
-              DARPAN
-            </span>
-            <span className="font-display text-[0.7rem] uppercase tracking-[0.07em] text-muted">
-              teacher
-            </span>
-          </div>
-          <a
-            href="/"
-            className="font-display text-[0.72rem] text-muted transition-colors hover:text-accent-ink"
-          >
-            student view
-          </a>
+    <div className="learning-page flex min-h-screen flex-1 flex-col">
+      <header className="sticky top-0 z-20 border-b border-navy/10 bg-canvas/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <Brand compact />
+          <nav className="flex items-center gap-5">
+            <Link href="/learn" className="nav-link">Student experience</Link>
+            <Link href="/" className="nav-link">Home</Link>
+          </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-24 pt-10 sm:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-24 pt-10 sm:px-8 lg:pt-14">
         {children}
       </main>
     </div>

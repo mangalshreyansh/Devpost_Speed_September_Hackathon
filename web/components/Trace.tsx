@@ -39,14 +39,10 @@ export function Trace({
   answer,
   onRevealDone,
 }: Props) {
-  const [shown, setShown] = useState(reveal ? 0 : steps.length);
+  const [shown, setShown] = useState(0);
 
   useEffect(() => {
-    if (!reveal) {
-      setShown(steps.length);
-      return;
-    }
-    setShown(0);
+    if (!reveal || steps.length === 0) return;
     let i = 0;
     const tick = setInterval(() => {
       i += 1;
@@ -60,30 +56,32 @@ export function Trace({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reveal, steps.length, revealDelayMs]);
 
+  const visibleSteps = reveal ? shown : steps.length;
+
   const accent =
     tone === "correct"
-      ? "text-correct"
+      ? "text-teal-light"
       : tone === "buggy"
-        ? "text-accent-ink"
-        : "text-ink";
+        ? "text-coral-light"
+        : "text-white";
 
   return (
-    <div className="rounded-xl border border-rule bg-surface overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_12px_36px_-32px_rgba(16,44,79,0.55)]">
       {label && (
-        <div className="flex items-center justify-between gap-3 border-b border-rule bg-surface-2 px-4 py-2.5">
-          <span className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-muted">
+        <div className="flex items-center justify-between gap-3 border-b border-navy/8 bg-navy/[0.035] px-4 py-3">
+          <span className="font-display text-[0.68rem] font-bold uppercase tracking-[0.11em] text-navy/65">
             {label}
           </span>
           {onChallenge && (
-            <span className="font-display text-[0.68rem] text-muted">
+            <span className="rounded-full bg-coral-soft px-2.5 py-1 font-display text-[0.62rem] font-bold text-coral-deep">
               click a step to question it
             </span>
           )}
         </div>
       )}
 
-      <ol className="scroll-x divide-y divide-rule">
-        {steps.slice(0, shown).map((step, i) => {
+      <ol className="scroll-x divide-y divide-navy/8">
+        {steps.slice(0, visibleSteps).map((step, i) => {
           const isDivergence = divergenceIndex === i;
           const isChallenged = challengedIndex === i;
           const clickable = Boolean(onChallenge);
@@ -92,13 +90,13 @@ export function Trace({
             <li
               key={`${i}-${step}`}
               className={[
-                "step-in flex items-baseline gap-3 px-4 py-2.5 font-mono text-[0.9rem] tnum",
+                "step-in flex items-baseline gap-3 px-4 py-3 font-mono text-[0.9rem] tnum",
                 isDivergence ? "pulse-divergence" : "",
                 isChallenged
-                  ? "ring-2 ring-inset ring-accent bg-accent-soft"
+                  ? "ring-2 ring-inset ring-coral bg-coral-soft"
                   : "",
                 clickable
-                  ? "cursor-pointer transition-colors hover:bg-surface-2"
+                  ? "cursor-pointer transition-colors hover:bg-navy/[0.035]"
                   : "",
               ].join(" ")}
               onClick={clickable ? () => onChallenge?.(i) : undefined}
@@ -116,17 +114,17 @@ export function Trace({
               }
               aria-label={clickable ? `Question step ${i + 1}` : undefined}
             >
-              <span className="w-5 shrink-0 text-[0.7rem] text-rule-2">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-navy/[0.055] text-[0.62rem] font-bold text-muted">
                 {i + 1}
               </span>
-              <span className="min-w-0 flex-1 break-words text-ink-2">
+              <span className="min-w-0 flex-1 break-words text-slate">
                 {step}
               </span>
             </li>
           );
         })}
 
-        {reveal && shown < steps.length && (
+        {reveal && visibleSteps < steps.length && (
           <li className="flex items-center gap-1.5 px-4 py-3">
             {[0, 1, 2].map((d) => (
               <span
@@ -139,9 +137,9 @@ export function Trace({
         )}
       </ol>
 
-      {answer !== undefined && shown >= steps.length && (
-        <div className="flex items-baseline justify-between gap-3 border-t border-rule bg-surface-2 px-4 py-3">
-          <span className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-muted">
+      {answer !== undefined && visibleSteps >= steps.length && (
+        <div className="flex items-baseline justify-between gap-3 border-t border-navy/8 bg-navy px-4 py-3 text-white">
+          <span className="font-display text-[0.68rem] font-bold uppercase tracking-[0.11em] text-white/55">
             answer
           </span>
           <span className={`font-mono text-base font-bold tnum ${accent}`}>

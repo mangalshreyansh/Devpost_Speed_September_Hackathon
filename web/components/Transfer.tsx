@@ -1,19 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-/*
-  The check that separates understanding from agreement.
-
-  A student can talk their way to convincing Arjun without having fixed
-  anything: say enough plausible words, watch him concede, feel finished. So
-  the session does not end when he concedes. It ends when the student handles
-  the same bug on a problem they have not seen.
-
-  Different numbers, different surface, same faulty rule underneath. If it
-  bites again, the repair was verbal, and the tracer keeps the misconception
-  alive rather than marking it fixed.
-*/
+import { ArrowIcon } from "./Brand";
 
 type Props = {
   problem: string;
@@ -28,76 +16,78 @@ export function Transfer({ problem, passed, onSubmit, onNext, busy }: Props) {
   const answered = passed !== null;
 
   return (
-    <div className="rise mt-4 rounded-xl border border-rule bg-surface p-5 shadow-[var(--shadow)]">
-      <div className="mb-3 flex items-center gap-2.5">
-        <span
-          className={`h-1.5 w-1.5 rounded-full ${
-            answered ? (passed ? "bg-correct" : "bg-accent") : "bg-muted"
-          }`}
-        />
-        <span className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.11em] text-muted">
-          {answered ? "your turn, checked" : "now your turn"}
-        </span>
-      </div>
-
-      <p className="max-w-[52ch] font-display text-[1.05rem] font-medium leading-snug">
-        {problem}
-      </p>
-
-      {!answered ? (
-        <>
-          <p className="mt-2 max-w-[52ch] font-prose text-[0.95rem] leading-relaxed text-muted">
-            Same rule underneath, different numbers. This is the bit that shows
-            whether it actually stuck.
-          </p>
-          <div className="mt-4 flex items-center gap-2">
-            <input
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && answer.trim() && !busy) {
-                  onSubmit(answer.trim());
-                }
-              }}
-              placeholder="?"
-              aria-label="Your answer to the transfer problem"
-              className="w-32 rounded-md border border-rule-2 bg-surface px-3 py-2 text-right font-mono text-base font-bold tnum text-ink outline-none transition-colors focus:border-accent"
-            />
-            <button
-              type="button"
-              disabled={!answer.trim() || busy}
-              onClick={() => onSubmit(answer.trim())}
-              className="rounded-lg bg-accent px-4 py-2.5 font-display text-[0.82rem] font-semibold text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              check
-            </button>
+    <section className="rise overflow-hidden rounded-[1.7rem] border border-navy/10 bg-white shadow-[0_28px_80px_-52px_rgba(16,44,79,0.58)]">
+      <div className="grid lg:grid-cols-[0.34fr_0.66fr]">
+        <div className={`${answered ? (passed ? "bg-teal" : "bg-coral") : "bg-navy"} relative overflow-hidden p-7 text-white sm:p-9`}>
+          <div className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full border border-white/15" />
+          <div className="absolute -bottom-14 -right-12 h-44 w-44 rounded-full border border-white/15" />
+          <div className="relative">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/12 font-mono text-lg font-bold ring-1 ring-white/15">
+              {answered ? (passed ? "✓" : "↻") : "04"}
+            </span>
+            <p className="mt-7 font-display text-[0.65rem] font-bold uppercase tracking-[0.13em] text-white/60">
+              {answered ? "Transfer result" : "Final evidence"}
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.035em]">
+              {answered ? (passed ? "The idea travelled." : "The rule resurfaced.") : "Now remove Arjun."}
+            </h2>
+            <p className="mt-4 font-prose text-[1rem] leading-relaxed text-white/72">
+              {answered
+                ? passed
+                  ? "Your reasoning held on a new surface. DARPAN records that evidence in your misconception profile."
+                  : "The same pattern appeared on fresh numbers. That is useful evidence—not a failure—and the rule stays visible for another pass."
+                : "Same misconception underneath, different numbers, no conversation. This separates understanding from agreement."}
+            </p>
           </div>
-        </>
-      ) : (
-        <div className="mt-4">
-          <p
-            className={`font-display text-[1.05rem] font-semibold ${
-              passed ? "text-correct" : "text-accent-ink"
-            }`}
-          >
-            {passed ? "It stuck." : "It came back."}
-          </p>
-          <p className="mt-2 max-w-[54ch] font-prose text-[1rem] leading-relaxed text-ink-2">
-            {passed
-              ? "You fixed the rule, not just this question. That bug is marked repaired and you will not be asked about it again unless it resurfaces."
-              : "The same rule caught you again on new numbers, which means the repair has not landed yet. That is normal, and worth knowing now rather than in an exam. We will come back to it."}
-          </p>
-          <button
-            type="button"
-            onClick={onNext}
-            className={`mt-4 rounded-lg px-5 py-2.5 font-display text-[0.85rem] font-semibold text-white transition-all hover:brightness-110 ${
-              passed ? "bg-correct" : "bg-accent"
-            }`}
-          >
-            {passed ? "next question" : "try another"}
-          </button>
         </div>
-      )}
-    </div>
+
+        <div className="p-6 sm:p-9">
+          <div className="flex items-center gap-2.5">
+            <span className={`h-2 w-2 rounded-full ${answered ? (passed ? "bg-teal" : "bg-coral") : "bg-navy"}`} />
+            <span className="font-display text-[0.65rem] font-bold uppercase tracking-[0.12em] text-muted">
+              {answered ? "checked on a fresh problem" : "your transfer problem"}
+            </span>
+          </div>
+          <p className="mt-5 max-w-[720px] text-balance font-display text-2xl font-bold leading-snug tracking-[-0.025em] text-navy sm:text-[1.85rem]">
+            {problem}
+          </p>
+
+          {!answered ? (
+            <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-navy/8 bg-[#f8f9fb] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div>
+                <label htmlFor="transfer-answer" className="font-display text-[0.63rem] font-bold uppercase tracking-[0.12em] text-muted">Your answer</label>
+                <p className="mt-1 font-prose text-sm text-slate">No working required this time. Let the transfer speak.</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <input
+                  id="transfer-answer"
+                  value={answer}
+                  onChange={(event) => setAnswer(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && answer.trim() && !busy) onSubmit(answer.trim());
+                  }}
+                  placeholder="?"
+                  className="h-12 w-32 rounded-xl border border-navy/12 bg-white px-3 text-right font-mono text-lg font-bold text-navy outline-none transition focus:border-coral placeholder:text-muted/45"
+                />
+                <button type="button" disabled={!answer.trim() || busy} onClick={() => onSubmit(answer.trim())} className="button-primary h-12">
+                  {busy ? "Checking…" : "Check transfer"}
+                  {!busy && <ArrowIcon />}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-navy/8 pt-6">
+              <p className="max-w-[480px] font-prose text-sm leading-relaxed text-slate">
+                {passed ? "One successful transfer is strong evidence. Your learner model will continue watching for whether the rule returns." : "A repair can take more than one encounter. Your profile preserves the evidence so the next challenge can target it."}
+              </p>
+              <button type="button" onClick={onNext} className={passed ? "button-teal" : "button-primary"}>
+                {passed ? "Continue learning" : "Try another challenge"}
+                <ArrowIcon />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
