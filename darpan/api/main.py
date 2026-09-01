@@ -22,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from diagnosis import executable
+from diagnosis.hybrid import HybridDiagnoser
 from engine import registry, trace as trace_mod
 from tracer import seed_demo_class, summarise
 
@@ -56,6 +57,7 @@ app.add_middleware(
 _tracer, _student_ids, _names = seed_demo_class(size=30)
 
 store = SessionStore(use_model=True, tracer=_tracer)
+hybrid_diagnoser = HybridDiagnoser(use_model=True)
 
 
 # ---------------------------------------------------------------------------
@@ -85,6 +87,8 @@ class StartIn(DiagnoseIn):
     # a 13-year-old to sign up before they can be told what they got wrong
     # would lose most of them at the first screen.
     student_id: str = "anon"
+    diagnosed_id: Optional[str] = None
+    diagnosis_mode: str = "exact"
 
 
 class MessageIn(BaseModel):
@@ -183,15 +187,58 @@ def diagnose(body: DiagnoseIn) -> dict:
     # and it burns the credibility the whole product runs on.
     explains = [c for c in candidates if c.answer_match]
 
+    if correct:
+        diagnosed = None
+        mode = "correct"
+    elif explains:
+        diagnosed = explains[0].to_dict()
+        diagnosed.update({
+            "match_type": "exact",
+            "confidence": 1.0,
+            "learner_summary": "Your working follows a repeatable mathematical pattern.",
+            "evidence": "The executable rule reproduced your final answer.",
+        })
+        mode = "exact"
+    else:
+        hypothesis = hybrid_diagnoser.infer(t, body.answer, body.steps, candidates)
+        selected = next(
+            (candidate for candidate in candidates if candidate.malrule_id == hypothesis.malrule_id),
+            None,
+        )
+        if selected is None:
+            routed = executable.diagnose(
+                t,
+                body.answer,
+                body.steps,
+                restrict_to=[hypothesis.malrule_id],
+            )
+            selected = routed[0] if routed else None
+
+        diagnosed = selected.to_dict() if selected is not None else {
+            "malrule_id": hypothesis.malrule_id,
+            "name": registry.get(hypothesis.malrule_id).name,
+            "description": registry.get(hypothesis.malrule_id).description,
+            "predicted_answer": "",
+            "answer_match": False,
+            "step_similarity": 0.0,
+            "score": 0.0,
+            "divergence_index": None,
+        }
+        diagnosed.update({
+            "match_type": "ai_hypothesis",
+            "confidence": hypothesis.confidence,
+            "learner_summary": hypothesis.learner_summary,
+            "evidence": hypothesis.evidence,
+            "analysis_source": hypothesis.source,
+        })
+        mode = "ai_hypothesis"
+
     return {
         "is_correct": correct,
-        "candidates": [c.to_dict() for c in explains[:5]],
-        "diagnosed": explains[0].to_dict() if explains and not correct else None,
-        "explanation": (
-            "correct" if correct
-            else "misconception" if explains
-            else "no known misconception explains this, likely a slip"
-        ),
+        "candidates": [diagnosed] if diagnosed else [],
+        "diagnosed": diagnosed,
+        "diagnosis_mode": mode,
+        "explanation": "correct" if correct else mode,
     }
 
 
@@ -201,8 +248,15 @@ def diagnose(body: DiagnoseIn) -> dict:
 
 @app.post("/api/session")
 def start_session(body: StartIn) -> dict:
-    session = store.start(body.malrule_id, body.seed, body.answer, body.steps,
-                          student_id=body.student_id)
+    session = store.start(
+        body.malrule_id,
+        body.seed,
+        body.answer,
+        body.steps,
+        student_id=body.student_id,
+        diagnosed_id=body.diagnosed_id,
+        diagnosis_mode=body.diagnosis_mode,
+    )
     return session.to_dict()
 
 

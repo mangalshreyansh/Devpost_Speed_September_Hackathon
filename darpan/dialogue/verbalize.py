@@ -64,6 +64,12 @@ _PRESENT = [
     "I've done {problem} — I got {answer}. Pretty sure that's right?",
 ]
 
+_PRESENT_HYPOTHESIS = [
+    "I tried what I think your method was on {problem}, and I got {answer}. Is this close to what you meant?",
+    "I mirrored the move I could see in your working. For {problem}, I got {answer}. Did I understand your method?",
+    "Let me test my guess about your method: for {problem}, I got {answer}. Is that the same idea?",
+]
+
 _DEFEND_VAGUE = [
     "Wait, where though? I checked it twice.",
     "Hmm, but which bit is wrong? It looks fine to me.",
@@ -147,8 +153,9 @@ class Verbalizer:
         self.use_model = use_model
         self.violations: list[str] = []
 
-    def present(self, trace: Trace, state: PeerState) -> Utterance:
-        template = _pick(_PRESENT, trace.problem_hash).format(
+    def present(self, trace: Trace, state: PeerState, tentative: bool = False) -> Utterance:
+        pool = _PRESENT_HYPOTHESIS if tentative else _PRESENT
+        template = _pick(pool, trace.problem_hash).format(
             problem=_short_problem(trace), answer=trace.malrule_answer
         )
         return self._render(template, trace, state, phase="present")

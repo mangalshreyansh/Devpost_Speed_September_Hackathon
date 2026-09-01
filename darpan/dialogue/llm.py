@@ -89,9 +89,14 @@ class Cache:
 
     def put(self, key: str, text: str, meta: Optional[dict] = None) -> None:
         payload = {"text": text, "meta": meta or {}}
-        self._path(key).write_text(
-            json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
-        )
+        try:
+            self._path(key).write_text(
+                json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
+        except OSError:
+            # A read-only container may still use the live model; caching is an
+            # optimisation and must never turn a valid inference into a 500.
+            return
 
     @property
     def stats(self) -> dict:

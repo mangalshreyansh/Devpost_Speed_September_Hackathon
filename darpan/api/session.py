@@ -47,6 +47,7 @@ class Session:
     student_trace: Trace       # the problem the student themselves got wrong
     peer_trace: Trace          # a fresh problem, same bug, for Arjun to get wrong
     state: PeerState
+    diagnosis_mode: str = "exact"
     turns: list[Turn] = field(default_factory=list)
     transfer_trace: Optional[Trace] = None
     transfer_passed: Optional[bool] = None
@@ -65,6 +66,7 @@ class Session:
             "student_problem": _trace_public(self.student_trace, reveal=False),
             "peer_problem": _trace_public(self.peer_trace, reveal=self.state.is_repaired),
             "diagnosis": self.diagnosis,
+            "diagnosis_mode": self.diagnosis_mode,
             "belief": self.state.belief.value,
             "is_repaired": self.state.is_repaired,
             "turn": self.state.turn,
@@ -123,7 +125,9 @@ class SessionStore:
 
     def start(self, malrule_id: str, seed: int, student_answer: str,
               student_steps: Optional[list[str]] = None,
-              student_id: str = "anon") -> Session:
+              student_id: str = "anon",
+              diagnosed_id: Optional[str] = None,
+              diagnosis_mode: str = "exact") -> Session:
         """
         Diagnose the student's work, then hand them a peer with the same bug.
 
@@ -135,34 +139,55 @@ class SessionStore:
         candidates = executable.diagnose_from_provenance(
             malrule_id, seed, student_answer, student_steps
         )
-        # Same rule as /api/diagnose: only a bug that reproduces the student's
-        # answer is evidence. Otherwise fall back to the rule the problem was
-        # generated to expose, rather than pairing them with a peer who holds a
-        # misconception they never had.
+        # Exact reproduction remains the strongest route. For messy work the
+        # hybrid diagnoser may supply an operation-compatible hypothesis; that
+        # still routes to executable arithmetic, never model-invented steps.
         explains = [c for c in candidates if c.answer_match]
-        diagnosed_id = explains[0].malrule_id if explains else malrule_id
+        compatible_ids = {candidate.malrule_id for candidate in candidates}
+        if explains:
+            selected_id = explains[0].malrule_id
+            selected_mode = "exact"
+        elif diagnosed_id and diagnosed_id in compatible_ids:
+            selected_id = diagnosed_id
+            selected_mode = "ai_hypothesis"
+        else:
+            selected_id = malrule_id
+            selected_mode = "probe"
 
         peer_trace = trace_mod.transfer(
-            diagnosed_id, seed=seed, exclude_problem=student_trace.problem_text
-        ) or trace_mod.build_usable(diagnosed_id, seed=seed + 991)
+            selected_id, seed=seed, exclude_problem=student_trace.problem_text
+        ) or trace_mod.build_usable(selected_id, seed=seed + 991)
 
         session = Session(
             id=uuid.uuid4().hex[:12],
             student_id=student_id,
-            malrule_id=diagnosed_id,
+            malrule_id=selected_id,
             diagnosis=[c.to_dict() for c in explains[:5]],
             student_trace=student_trace,
             peer_trace=peer_trace,
-            state=PeerState(malrule_id=diagnosed_id),
+            state=PeerState(malrule_id=selected_id),
+            diagnosis_mode=selected_mode,
         )
 
         # The student just ran this faulty procedure. That is an observation,
         # and it is the one that seeds their belief for this bug.
         if self.tracer is not None:
-            self.tracer.observe(student_id, diagnosed_id, made_error=True,
-                                note="diagnosed from own work")
+            self.tracer.observe(
+                student_id,
+                selected_id,
+                made_error=True,
+                note=(
+                    "diagnosed from exact work"
+                    if selected_mode == "exact"
+                    else "AI-assisted diagnostic hypothesis"
+                ),
+            )
 
-        opening = self.verbalizer.present(peer_trace, session.state)
+        opening = self.verbalizer.present(
+            peer_trace,
+            session.state,
+            tentative=session.diagnosis_mode != "exact",
+        )
         session.turns.append(
             Turn("arjun", opening.text, session.state.belief.value, source=opening.source)
         )
